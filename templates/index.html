@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="overlay">
+        <div class="glass-card">
+            <div class="card-content">
+                <div class="main-info">
+                    <p class="protocol-text"> AI Core v1.00 // Initialized </p>
+                    <h1>AIML<br>PROJECT</h1>
+                    <div class="button-container">
+                        <button class="btn-glow">STEP IN</button>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <h2 class="section-title">AIML_ENGINEER</h2>
+                    <p class="bio-text">
+                        Hi I'm Poorna Dinesh an AI/ML engineer skilled in Python, Machine Learning, and Deep Learning,
+                        passionate about developing intelligent models and data-driven solutions.
+                    </p>
+                    <ul class="stats-list">
+                        <li><span>SKILLS:</span> Machine Learning / Deep Learning / Model Development / Data Handling & Preprocessing / Neural Network</li>
+                        <li><span>LOCATION:</span> KARNATAKA - 573218</li>
+                        <li><span>STATUS:</span> STUDENT @ SRINIVAS UNIVERSITY</li>
+                        <li><span>CONTACT:</span> myselfpoornagowda@gmail.com</li>
+                    </ul>    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas class="webgl"></canvas>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+    <script type="module" src="/static/js/main.js"></script>
+    <div class="chatbot-container">
+    <button class="chatbot-trigger" aria-label="Open Chat" onclick="window.open('two.html','_blank')">
+        <span class="pulse-ring"></span>
+        <span class="pulse-ring"></span>
+        
+        <div class="ai-core-icon">
+            <div class="core-center"></div>
+            <div class="orbit-ring"></div>  
+            <div class="orbit-ring"></div>
+            <div class="glitch-layers">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </button>
+    <div id="dashboard-view" class="dashboard-container" style="display: none;">
+    <button class="back-btn" id="back-to-home">BACK</button>
+    </div>
+</div>
+</body>
+</html>

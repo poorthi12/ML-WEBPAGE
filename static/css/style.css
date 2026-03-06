@@ -1,0 +1,2286 @@
+html {
+  scroll-behavior: smooth;
+}
+/* 1. Global Reset */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box;
+}
+
+/* style.css */
+body, html { 
+    /* CHANGE 'overflow: hidden' TO THIS: */
+    overflow-x: hidden; 
+    overflow-y: auto;
+    
+    background: #000;
+    font-family: 'Inter', sans-serif; 
+    
+    /* CHANGE 'height: 100%' TO THIS: */
+    min-height: 100vh;
+}
+/* 2. Background Canvas */
+canvas.webgl { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    outline: none; 
+    z-index: 1; 
+}
+
+/* 3. Positioning Overlay */
+.overlay {
+    position: relative; 
+    z-index: 10;
+    height: 100vh; 
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; 
+    align-items: flex-start; /* Pins card to the left */
+    padding-left: 8%;       /* Margin from the screen edge */
+    pointer-events: none;    /* Allows clicking through to OrbitControls if needed */
+    color: white; 
+}
+
+/* 4. The Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px; 
+    
+    /* Perfect Shape Stability */
+    width: 380px;           /* Default width */
+    height: 340px;          /* Fixed height to prevent vertical jumping */
+    padding: 0; 
+    display: flex;
+    align-items: flex-start;
+    padding: 60px 40px;   /* Keeps text vertically centered */
+    
+    pointer-events: auto;    /* Re-enables interaction for card/button */
+    text-align: left;
+    transform: translateY(-2vh); 
+    overflow: hidden;   
+    flex-shrink: 0;     /* Clips the About Me section when not hovered */
+    
+    /* High-end transitions */
+transition: width 0.7s cubic-bezier(0.19,1,0.22,1), transform 0.5s ease, box-shadow 0.5s ease, background 0.5s ease;    
+}
+
+/* 5. Hover State: Expansion & Glow */
+.glass-card:hover {
+    width: 720px;           /* Expands to show About Me */
+    transform: translateY(-2vh) scale(1.02); 
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(77, 171, 255, 0.4);
+    
+    /* Stacked Neon Bloom */
+    box-shadow: 
+        0 0 20px rgba(0, 132, 255, 0.3), 
+        0 0 60px rgba(0, 132, 255, 0.15),
+        inset 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+/* 6. Internal Content Wrapper */
+.card-content {
+    display: flex;
+    align-items: center;
+    gap: 60px;              /* Space between NEON OFFICE and About Me */
+    min-width: 700px;       /* Forces layout to stay rigid during expansion */
+}
+
+.main-info {
+    flex-shrink: 0;         /* Prevents the left side from squishing */
+    width: 300px;
+    padding-top: 35px;
+}
+.main-info .protocol-text {
+    margin-top: 5px; 
+    display: block; /* Ensures the margin is applied correctly */
+}
+/* 7. About Me (Revealed Section) */
+.details-section {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.5s ease;
+    pointer-events: none;
+    max-width: 260px;
+}
+
+.glass-card:hover .details-section {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    transition-delay: 0.2s; /* Waits for the card to grow before showing text */
+}
+
+/* 8. Typography */
+.protocol-text { 
+    color: #88c9ff; 
+    letter-spacing: 3px; 
+    text-transform: uppercase; 
+    font-size: 0.7rem; 
+    font-weight: 700;
+    margin-bottom: 10px;     /* Tightens gap to H1 */
+    margin-top: 15px;      /* Lifts paragraph higher */
+}
+
+h1 { 
+    font-size: 4rem; 
+    margin: 10px; 
+    line-height: 0.9; 
+    white-space: nowrap;    /* Prevents text from breaking during hover */
+    background: linear-gradient(to bottom, #fff, #4dabff); 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+}
+
+.section-title {
+    font-size: 1.1rem;
+    color: #4dabff;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.bio-text {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 15px;
+}
+
+.stats-list {
+    list-style: none;
+    font-size: 0.7rem;
+    color: #88c9ff;
+    line-height: 1.8;
+}
+
+.stats-list span { 
+    color: #fff; 
+    font-weight: bold; 
+}
+
+/* 9. Button Styling */
+.button-container {
+    margin-top: 35px;
+}
+
+.btn-glow {
+    background: #0084ff; 
+    color: white; 
+    border: none; 
+    padding: 14px 32px;
+    border-radius: 50px; 
+    font-weight: bold; 
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 132, 255, 0.4); 
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-glow:hover { 
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(0, 132, 255, 0.8); 
+    background: #2394ff;
+}
+
+/* GUI Positioning Fix (lil-gui) */
+.lil-gui.root {
+    right: 20px;
+    top: 20px;
+}
+/* ... [Previous Global, Canvas, and Glass Card styles stay the same] ... */
+
+/* Dashboard Specific Overrides */
+.dashboard-container {
+    position: relative;
+    z-index: 10;
+    padding: 80px 8% 100px 8%;
+    color: white;
+    min-height: 100vh;
+    width: 100%;
+    overflow-y: visible;
+}
+
+.header-section {
+    margin-bottom: 40px;
+    border-left: 4px solid #0084ff;
+    padding-left: 20px;
+}
+
+.grid-container {
+    display: flex;
+    flex-wrap: wrap; /* Changed from grid for better flex behavior with cards */
+    gap: 20px;
+    margin-top: 30px;
+    margin-bottom: 0; /* Ensure no bottom margin here */
+}
+
+/* Updated Project Card - The "Cool" Version */
+.project-card {
+    flex: 1 1 calc(30% - 20px);
+    min-width: 280px;
+    height: auto; 
+    max-height: 180px; /* Initial collapsed height */
+    display: flex;  
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 24px;
+    border-radius: 16px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Expansion and Glow on Hover */
+.project-card:hover {
+    max-height: 400px; /* Expands to fit content */
+    transform: translateY(-10px) scale(1.02);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(0, 132, 255, 0.6);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(0, 132, 255, 0.2);
+}
+.project-card:hover {
+    background: rgba(10, 15, 25, 0.15); /* Darker base makes glow stronger */
+    border-color: rgba(0, 132, 255, 0.8);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        inset 0 0 20px rgba(0, 132, 255, 0.1); /* Inner glow */
+}
+/* Lightning Icon Base State */
+.lightning-icon {
+    width: 20px;
+    height: 20px;
+    stroke: #0084ff;
+    fill: none; /* Keep it hollow initially */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 0 2px rgba(0, 132, 255, 0.5));
+    display: block; /* Ensures it renders */
+}
+
+/* Hover "Electrification" State */
+.project-open-btn:hover .lightning-icon {
+    stroke: #fff;
+    fill: #fff; /* Solid white bolt on hover */
+    transform: scale(1.3) rotate(-10deg);
+    
+    /* High-intensity neon bloom */
+    filter: 
+        drop-shadow(0 0 5px #fff) 
+        drop-shadow(0 0 10px #0084ff) 
+        drop-shadow(0 0 20px #0084ff);
+}
+.project-open-btn:hover {
+    background: rgba(0, 132, 255, 0.2);
+    border-color: #fff;
+    box-shadow: 0 0 20px rgba(0, 132, 255, 0.6);
+}
+
+/* Optional: Slight "jolt" animation when the card is first touched */
+.project-card:hover .lightning-icon {
+    animation: lightning-jolt 0.2s ease-in-out;
+}
+
+@keyframes lightning-jolt {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px) scale(1.1); }
+    100% { transform: translateY(0); }
+}
+
+/* Content Container for Smooth Internal Transition */
+.card-inner-content {
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .card-inner-content {
+    transform: translateY(-5px);
+}
+
+/* Bio Text: Hidden or Faded slightly until hover */
+.project-card .bio-text {
+    opacity: 0.6;
+    max-height: 40px;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    margin-top: 10px;
+}
+
+.project-card:hover .bio-text {
+    opacity: 1;
+    max-height: 100px;
+}
+
+
+
+/* Button Reveal Animation */
+.project-card:hover .project-open-btn {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+}
+
+/* Futuristic Open Project Button - Clean Plasma Version */
+.project-open-btn {
+    --neon-blue: #0084ff;
+    margin-top: 20px;
+    padding: 12px 24px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    
+    background: rgba(0, 132, 255, 0.05);
+    color: #fff;
+    border: 1px solid rgba(0, 132, 255, 0.4);
+    border-radius: 4px; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    
+    /* Initial state: Hidden and moved down */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reveal when Card is Hovered */
+.project-card:hover .project-open-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* The "Power Surge" Shimmer Wipe */
+.project-open-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent
+    );
+    transition: all 0.6s ease;
+}
+
+.project-open-btn:hover::before {
+    left: 100%;
+}
+
+/* Steady Neon Pulse */
+@keyframes steady-glow {
+    0% { box-shadow: 0 0 5px var(--neon-blue); border-color: rgba(0, 132, 255, 0.4); }
+    50% { box-shadow: 0 0 20px var(--neon-blue); border-color: rgba(255, 255, 255, 0.8); }
+    100% { box-shadow: 0 0 5px var(--neon-blue); border-color: rgba(0, 132, 255, 0.4); }
+}
+
+.project-open-btn:hover {
+    background: rgba(0, 132, 255, 0.2);
+    animation: steady-glow 2s infinite ease-in-out;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/* Arrow Launcher Effect */
+.project-open-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: #0084ff;
+    stroke-width: 3px;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 2px #0084ff);
+}
+
+.project-open-btn:hover svg {
+    transform: translateX(6px);
+    stroke: #fff;
+    filter: drop-shadow(0 0 5px #fff);
+}
+/* target the titles specifically */
+.project-card h3 {
+    font-size: 1.4rem;
+    color: #fff;
+    transition: all 0.4s ease;
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(to bottom, #ffffff 30%, #a2d2ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* The Advanced Glow State */
+.project-card:hover h3 {
+    /* Multi-layered glow: Blue core, Cyan mid, White highlights */
+    text-shadow: 
+        0 0 8px rgba(0, 132, 255, 0.5),
+        0 0 15px rgba(0, 132, 255, 0.3),
+        0 0 30px rgba(77, 171, 255, 0.2);
+    
+    /* Shift gradient on hover for "lighting" change */
+    background: linear-gradient(to bottom, #ffffff 0%, #4dabff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    transform: tracking-wide; /* slight letter spacing increase */
+    letter-spacing: 0.5px;
+}
+
+/* Add a subtle "Breathing" animation to the Status Tags */
+.status-tag {
+    text-shadow: 0 0 5px rgba(0, 132, 255, 0.4);
+    animation: pulse-glow 3s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { opacity: 0.7; filter: brightness(1); }
+    50% { opacity: 1; filter: brightness(1.3) drop-shadow(0 0 5px #0084ff); }
+}
+
+/* Decorative Accent Line */
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #0084ff, transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.project-card:hover::before {
+    transform: translateX(100%);
+}
+/* Fix for the Back to Core Button */
+.back-btn2 {
+    position: absolute; /* Takes it out of the flex flow */
+    top: 30px;
+    left: 8%;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 8px; /* Matching the sharper card theme */
+    cursor: pointer;
+    z-index: 100;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn2:hover {
+    color: #fff;
+    border-color: #0084ff;
+    background: rgba(0, 132, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 132, 255, 0.3);
+    transform: translateX(-5px); /* Subtle "moving back" animation */
+}
+
+/* Add a small adjustment to the container to prevent overlap */
+.dashboard-container {
+    position: relative;
+    padding-top: 120px; /* Gives the back button room at the top */
+}
+
+/* Mini Projects Section Styling */
+.mini-projects-section {
+    padding: 100px 10px 50px 10px; /* Top, Right, Bottom, Left (10px) */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* Corner Accents */
+.refined-glass-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+        linear-gradient(to right, #0084ff 2px, transparent 2px) 0 0,
+        linear-gradient(to bottom, #0084ff 2px, transparent 2px) 0 0,
+        linear-gradient(to left, #0084ff 2px, transparent 2px) 100% 100%,
+        linear-gradient(to top, #0084ff 2px, transparent 2px) 100% 100%;
+    background-repeat: no-repeat;
+    background-size: 25px 25px;
+    opacity: 0.6;
+}
+
+/* Enhanced Mini Projects Section */
+.refined-glass-wrapper {
+    position: relative;
+    width: auto;
+    min-width: 400px;
+    padding: 40px; /* Increased padding */
+    background: rgba(5, 10, 20, 0.4); /* Darker for better contrast */
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(0, 132, 200, 0.2);
+    border-radius: 4px; /* Sharper corners look more "military-tech" */
+    overflow: hidden;
+    margin-left: 0;
+    text-align: left;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), 
+                inset 0 0 30px rgba(0, 132, 255, 0.1);
+    margin-left: 3%;
+}
+/* Scanning Laser Line */
+.light-sweep {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #0084ff, #fff, #0084ff, transparent);
+    animation: laser-scan 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0.8;
+}
+
+/* Cybernetic Glitch Animation */
+@keyframes title-flicker {
+    0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+        opacity: 1;
+        transform: skew(0deg);
+    }
+    20% { opacity: 0.4; transform: skew(5deg); }
+    21% { opacity: 0.7; transform: skew(-5deg); }
+    63% { transform: skew(10deg); color: #4dabff; }
+    65% { transform: skew(-10deg); }
+}
+
+.reveal-text {
+    font-size: 2.2rem;
+    letter-spacing: 12px;
+    margin: 0;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    /* Neon Glow */
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(0, 132, 255, 0.8),
+        0 0 40px rgba(0, 132, 255, 0.4);
+    animation: title-flicker 3s infinite;
+}
+
+.minimal-divider {
+    height: 1px;
+    width: 200px;
+    background: linear-gradient(90deg, transparent, #0084ff, transparent);
+    margin: 20px 0;
+}
+.industrial-row { 
+    width: 100%; 
+    display: flex; 
+    justify-content: flex-start;
+    padding-left: 0; /* Changed from center */
+    perspective: 1000px;    
+}
+
+.subtitle-text {
+    font-size: 0.8rem;
+    color: #88c9ff;
+    letter-spacing: 5px;
+    opacity: 0.7;
+    text-transform: uppercase;
+}
+@media (max-width: 768px) {
+    .glass-card { width: 90%; height: auto; padding: 20px; }
+    .glass-card:hover { width: 95%; }
+    .card-content { flex-direction: column; gap: 20px; min-width: unset; }
+    h1 { font-size: 2.5rem; }
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #00ff88;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00ff88;
+  animation: pulse 1.5s infinite;
+}
+/* Container Layout */
+.mini-projects-section {
+    padding: 100px 10px 50px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* Header Styling */
+.research-header {
+    width: 85%;
+    max-width: 8px;
+    margin-left: 0; /* Ensures no inheritance pushes it away */
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Pins the orange prefix and line to the left */
+    margin-bottom: 20px;
+}
+.research-header .prefix {
+    color: #ff9d00;
+    font-family: 'monospace';
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+}
+.research-header h2 {
+    font-size: 2.5rem;
+    color: #fff;
+    margin: 10px 0;
+}
+.thick-line {
+    width: 60px;
+    height: 4px;
+    background: #ff9d00;
+}
+
+/* The Research Card */
+.industrial-row { width: 100%; display: flex; justify-content: flex-start; padding-left: 0; perspective: 1000px; }
+
+/* 1. Add the missing brace here */
+.research-card {
+    position: relative;
+    width: 650px; 
+    min-height: 340px;
+    background: linear-gradient(135deg, rgba(20, 20, 22, 0.95), rgba(10, 10, 12, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    padding: 30px;
+    overflow: hidden; 
+    transition: 
+            width 0.6s cubic-bezier(0.19, 1, 0.22, 1), 
+            border-color 0.4s ease, 
+            background 0.4s ease, 
+            transform 0.4s ease;
+} /* <--- THIS WAS MISSING */
+
+/* 2. Now this hover rule will work */
+.research-card:hover {
+    width: 1000px; 
+    border-color: rgba(255, 157, 0, 0.4);
+    background: linear-gradient(135deg, rgba(30, 30, 35, 0.95), rgba(15, 15, 20, 0.98));
+}
+.research-card:hover .amber-glow-line {
+    left: 100%;
+    transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.research-card:hover .card-main h3 {
+    background-position: right center;
+    filter: drop-shadow(0 0 10px rgba(255, 157, 0, 0.8));
+    letter-spacing: 4px; /* Physical expansion effect */
+}
+
+
+.research-card:hover .hover-details {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    transition-delay: 0.1s; /* Slight delay after card starts expanding */
+}
+.detail-item {
+    font-family: 'Inter', sans-serif; /* Clean professional font */
+    font-size: 0.85rem;
+    font-weight: 400;
+    margin: 15px 0;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.5); /* The Label color (e.g., "Name :") */
+    text-transform: uppercase;
+    animation: none !important; /* Keep it static */
+    text-shadow: none !important;
+}
+.hover-details::before {
+    content: "TEAM MEMBERS";
+    font-family: monospace;
+    font-size: 0.6rem;
+    color: #ff9d00; /* Use your amber as a tiny accent only */
+    margin-bottom: 20px;
+    opacity: 0.6;
+    letter-spacing: 3px;
+}
+/* Container: Remove 'center' alignment to stop the spreading */
+.hover-details {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Aligns items to the top */
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding-left: 40px;
+    padding-top: 20px;           /* Adds a small buffer at the top */
+    min-width: 320px;
+    gap: 8px;                    /* Precisely controls the gap between lines */
+}
+
+
+/* Items: Remove the 15px margin that creates the huge gap */
+.detail-item {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    margin: 0 !important;        /* REMOVES the large vertical spacing */
+    line-height: 1.4;            /* Tightens the space between lines */
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+}
+.detail-item {
+    font-size: 0.85rem;
+    margin: 0;                   /* Removes any default browser margins */
+    line-height: 1.2;            /* Tightens the space between the text itself */
+    color: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+}
+
+.detail-item span {
+    color: #fff;                 /* Keeps the value text bright */
+    font-weight: bold;
+    margin-left: 5px;            /* Small gap between "Name :" and "POORNA..." */
+}
+/* This targets the actual information (the text after the colon) */
+.detail-item strong, .detail-item span {
+    color: #ffffff; /* Brilliant white for the actual data */
+    font-weight: 700;
+    margin-left: 5px;
+    letter-spacing: 1px;
+    
+}
+.detail-item::first-line {
+    color: rgba(255, 255, 255, 0.5); /* Dims the "Name :", "Role :" part */
+}
+
+/* Update this block to be static */
+.research-card:hover .detail-item {
+    animation: none; 
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+    transform: none;
+}   
+/* Add a scanning line that only appears on hover */
+.research-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg, 
+        transparent, 
+        rgba(255, 157, 0, 0.05), 
+        transparent
+    );
+    transition: none;
+    pointer-events: none;
+}
+
+.research-card:hover::before {
+    left: 100%;
+    transition: 0.8s contrast(1.2); /* Fast sweep */
+}
+/* Internal Card Layout */
+.card-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 30px;
+}
+.unit-code {
+    font-family: 'monospace';
+    color: rgba(255, 255, 255, 0.2);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.7rem;
+}
+.vertical-divider {
+    flex-grow: 1;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin-top: 15px;
+}
+
+/* Target the research card titles specifically */
+.card-main h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* Animated Gradient Text */
+    background: linear-gradient(90deg, #fff, #ff9d00, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: all 0.4s ease;
+    filter: drop-shadow(0 0 2px rgba(255, 157, 0, 0.3));
+}
+.hover-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Aligns items to the top instead of spreading them */
+    gap: 5px;                    /* Controls the specific gap between lines */
+    padding: 15px;
+}
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'monospace';
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+.category { color: #ff9d00; }
+.timestamp { color: rgba(255, 255, 255, 0.3); }
+
+.card-main h3 {
+    color: #fff;
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+}
+.card-main p {
+    color: rgba(255, 255, 255, 0.7) !important; /* Clean white/grey */
+    line-height: 1.6;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif; /* Standard clean font */
+    margin-top: 10px;
+    /* Ensure NO animations or glitch effects are applied here */
+    animation: none !important;
+    transform: none !important;
+    text-shadow: none !important;
+}
+.card-main p::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+    ), linear-gradient(
+        90deg, 
+        rgba(255, 0, 0, 0.06), 
+        rgba(0, 255, 0, 0.02), 
+        rgba(0, 0, 255, 0.06)
+    );
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+    opacity: 0.3;
+}
+@keyframes text-sync {
+    0% { opacity: 0.8; transform: translateX(0); }
+    10% { opacity: 0.4; transform: translateX(2px); }
+    20% { opacity: 0.9; transform: translateX(-1px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+.research-card:hover .card-main p {
+    animation: text-sync 0.2s ease-in-out infinite;
+    color: #fff; /* Shifts to white for readability on hover */
+    border-left-color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.meta-footer {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+}
+.tag {
+    font-size: 0.65rem;
+    font-family: 'monospace';
+    color: rgba(255, 255, 255, 0.4);
+    padding: 4px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+}
+/* Industrial Open Button Styling */
+.industrial-open-btn {
+    position: relative;
+    margin-top: 25px;
+    padding: 12px 28px;
+    background: rgba(255, 157, 0, 0.03);
+    border: 1px solid rgba(255, 157, 0, 0.3);
+    color: #ff9d00;
+    font-family: 'monospace';
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The Animated Shutter Background */
+.btn-shutter {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg, 
+        transparent, 
+        rgba(255, 157, 0, 0.15), 
+        transparent
+    );
+    transition: all 0.6s ease;
+}
+
+/* Icon Container */
+.btn-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: #ff9d00;
+    filter: drop-shadow(0 0 5px rgba(255, 157, 0, 0.5));
+}
+
+/* Hover States */
+.industrial-open-btn:hover {
+    background: rgba(255, 157, 0, 0.1);
+    border-color: #ff9d00;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 157, 0, 0.2);
+    padding-right: 35px; /* Physical expansion */
+}
+
+.industrial-open-btn:hover .btn-shutter {
+    left: 100%;
+}
+
+.industrial-open-btn:hover .btn-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.industrial-open-btn:hover .btn-icon svg {
+    stroke: #fff;
+    filter: drop-shadow(0 0 8px #ff9d00);
+}
+
+/* Glitch Animation on Text */
+.industrial-open-btn:hover .btn-text {
+    animation: text-glitch 0.3s steps(2) infinite;
+}
+
+@keyframes text-glitch {
+    0% { transform: translate(0); text-shadow: 2px 0 #ff9d00; }
+    50% { transform: translate(-1px, 1px); text-shadow: -2px 0 #fff; }
+    100% { transform: translate(1px, -1px); text-shadow: 1px 0 #ff9d00; }
+}
+
+
+/* Subtle pulse for the button border when card is hovered */
+.research-card:hover .industrial-open-btn {
+    border-color: rgba(255, 157, 0, 0.6);
+    animation: border-pulse 2s infinite;
+}
+
+@keyframes border-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 157, 0, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 157, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 157, 0, 0); }
+}
+@keyframes cyber-flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; transform: skew(0); }
+    93% { opacity: 0.5; transform: skew(5deg); }
+    94% { opacity: 1; transform: skew(0); }
+    95% { opacity: 0.8; }
+    96% { opacity: 1; }
+}
+/* --- Hyper-Advanced AI Chatbot Icon --- */
+
+.chatbot-container {
+    position: fixed;
+    bottom: 35px;
+    right: 35px;
+    z-index: 1000;
+}
+
+.chatbot-trigger {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(10, 20, 40, 0.9) 0%, rgba(0, 5, 15, 1) 100%);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    box-shadow: 0 0 30px rgba(0, 132, 255, 0.2);
+}
+
+/* Central Glowing Core */
+.core-center {
+    width: 18px;
+    height: 18px;
+    background: #00f2ff;
+    border-radius: 50%;
+    box-shadow: 
+        0 0 15px #00f2ff,
+        0 0 30px #7000ff;
+    z-index: 5;
+    animation: core-breath 2s infinite ease-in-out;
+}
+
+.orbit-ring {
+    position: absolute;
+    /* Center the ring perfectly */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    border: 2px solid rgba(0, 242, 255, 0.5);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    /* Combine centering with rotation */
+    animation: rotate-orbit 3s linear infinite;
+}
+.chatbot-trigger:hover .orbit-ring {
+    border-width: 3px;
+    animation-duration: 0.8s; 
+    border-top-color: #00f2ff; /* Cyan instead of white */
+}
+
+.chatbot-trigger:hover .orbit-ring:nth-child(2) {
+    animation-duration: 0.5s;
+    border-top-color: #7000ff; /* Deep Purple */
+}
+.orbit-ring:nth-child(2) {
+    width: 35px;
+    height: 35px;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    border-top-color: #7000ff;
+    /* Combine centering with reverse rotation */
+    animation: rotate-orbit-reverse 2s linear infinite;
+}
+
+/* Hover Effects */
+.chatbot-trigger:hover {
+    transform: scale(1.15);
+    border-color: #00f2ff;
+    /* Removed white from the shadow stack */
+    box-shadow: 
+        0 0 20px rgba(0, 242, 255, 0.8), /* Strong Cyan outer */
+        0 0 40px rgba(112, 0, 255, 0.6), /* Purple Bloom */
+        inset 0 0 20px rgba(0, 242, 255, 0.4);
+}
+.chatbot-trigger:hover .core-center {
+    background: #00f2ff; /* Changed from white to Cyan */
+    box-shadow: 0 0 20px #00f2ff, 0 0 40px #7000ff;
+    transform: translate(-50%, -50%) scale(1.3);
+}
+
+/* Animations */
+@keyframes core-breath {
+    /* Added translate to keep the core centered during scale */
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.3); opacity: 1; filter: brightness(1.5); }
+}
+@keyframes rotate-orbit-reverse {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+@keyframes rotate-orbit {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Neural Pulse Rings (Existing style updated) */
+/* Neural Pulse Rings - Fixed Positioning */
+.pulse-ring {
+    position: absolute;
+    /* Center the starting point */
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid #00f2ff;
+    opacity: 0;
+    /* Ensure it uses the correct translate-based animation */
+    animation: neural-expand 4s infinite;
+    pointer-events: none; /* Prevents it from interfering with clicks */
+}
+
+/* The 'Sonar' Pulse Effect */
+@keyframes neural-expand {
+    0% { 
+        transform: translate(-50%, -50%) scale(0.8); 
+        opacity: 0; 
+    }
+    10% {
+        opacity: 0.8;
+    }
+    100% { 
+        transform: translate(-50%, -50%) scale(2.2); /* Reduced from 2.8 to keep it cleaner */
+        opacity: 0; 
+        filter: blur(2px);
+    }
+}
+
+/* Apply faster pulse on hover */
+.chatbot-trigger:hover .pulse-ring {
+    animation: neural-expand 1.5s infinite ease-out;
+    border-color: #00f2ff;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+}
+/* Header Container */
+.dev-section-header {
+    width: 100%;
+    max-width: 900px; /* Adjust this to match your slider width */
+    margin: 0 auto 20px auto;
+    text-align: left;
+    padding-left: 10px;
+}
+
+/* Section Prefix (Smaller Text) */
+.header-prefix {
+    display: block;
+    font-size: 0.75rem;
+    color: #00f2ff; /* Cyan to match the new dots */
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    opacity: 0.8;
+}
+
+/* Main Title */
+.header-title {
+    font-size: 1.8rem;
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Decorative Underline */
+.header-line {
+    width: 60px;
+    height: 4px;
+    background: #00f2ff;
+    margin-top: 10px;
+    box-shadow: 0 0 10px #00f2ff;
+}
+
+/* Ensure the profile section centers its children */
+.dev-profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+}   
+/* Dev Profile Section Styling */
+.dev-profile-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px 20px 60px 20px;
+}
+/* Ensure the header has no top margin pushing it down */
+.dev-section-header {
+    width: 100%;
+    max-width: 900px; 
+    margin: 0 auto 20px auto; /* 0 top margin */
+    text-align: left;
+    padding-left: 10px;
+}
+
+/* Optional: If there is a large gap between the previous section and this one */
+.mini-projects-section {
+    margin-bottom: 0px; 
+    padding-bottom: 20px;
+}   
+
+
+/* Overriding the base glass-card for a larger, static version */
+.glass-card.dev-large-card {
+    width: 900px;
+    height: auto;
+    min-height: 400px;
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Keeps content aligned to the left */
+    overflow: visible;
+    cursor: default;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+/* 4. The Glass Card - Refined Layout */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px; 
+    
+    width: 380px;           /* Base Width */
+    height: 360px;          /* Adjusted Height */
+    padding: 40px; 
+    display: flex;
+    align-items: center;    
+    
+    pointer-events: auto;   
+    text-align: left;
+    transform: translateY(-2vh); 
+    overflow: hidden;       /* This hides the "About Me" until hover */
+    
+    transition: width 0.7s cubic-bezier(0.19, 1, 0.22, 1), 
+                transform 0.5s ease, 
+                box-shadow 0.5s ease;    
+}
+
+/* 5. Hover State: Expansion & Glow */
+.glass-card:hover {
+    width: 850px;           /* Expanded wider to fit all text comfortably */
+    box-shadow: 0 0 40px rgba(0, 132, 255, 0.3);
+}
+/* 6. Internal Content Wrapper */
+.card-content {
+    display: flex;
+    align-items: flex-start; /* Align to top for better text flow */
+    gap: 50px;              
+    width: 800px;           /* Match expanded size */
+}
+
+/* 7. Details Section (About Me Reveal) */
+.details-section {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: all 0.5s ease;
+    min-width: 350px;       /* Give the bio room to breathe */
+}
+
+.glass-card:hover .details-section {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.2s;
+}
+
+/* 8. Refined Typography */
+.protocol-text { 
+    color: #88c9ff; 
+    letter-spacing: 3px; 
+    text-transform: uppercase; 
+    font-size: 0.7rem; 
+    font-weight: 700;
+    margin-bottom: 8px;
+    margin-top: -10px;
+}
+
+h1 { 
+    font-size: 4rem; 
+    margin: 0; 
+    line-height: 0.9; 
+    white-space: nowrap; 
+    background: linear-gradient(to bottom, #fff, #4dabff); 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+}
+
+/* Prevent the expansion hover effect from the standard glass-card */
+.glass-card.dev-large-card:hover {
+    width: 900px; 
+    transform: translateY(-5px);
+}
+.dev-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;               /* Centers Name and Title */
+    text-align: center;                /* Ensures text alignment is centered */
+}
+/* Update Lead System Architect tag to be static and white/grey */
+.dev-text-group .status-tag {
+    margin: 8px 0 0 0;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    /* Ensuring no blue glow/animation as requested before */
+    animation: none !important;
+    text-shadow: none !important;
+}
+/* Positioning the Title at the Top Right */
+.dev-header {
+    width: 100%;
+    text-align: left; /* Changed from right to left */
+    margin-bottom: 30px;
+    border-left: 4px solid #0084ff; /* Changed from border-right to border-left */
+    padding-left: 20px; /* Changed from padding-right to padding-left */
+}
+.dev-header .protocol-text {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #0084ff; /* Matches your accent color */
+    margin: 0;
+}
+
+.dev-title {
+    font-size: 2.5rem;
+    letter-spacing: 8px;
+    background: linear-gradient(to bottom, #fff, #4dabff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* Profile Body Layout */
+/* Container Layout */
+.dev-body {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px 50px;
+}
+.dev-identity-row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.dev-identity-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.dev-name {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+.dev-role {
+    opacity: 0.7;
+    font-size: 0.95rem;
+}
+.dev-objective-block {
+    max-width: 600px;
+}
+.dev-main-info {
+    display: flex !important;
+    flex-direction: column !important; /* Forces vertical stacking */
+    align-items: center !important;    /* Centers icon and text horizontally */
+    justify-content: center !important;
+    gap: 20px;                         /* Space between icon and name */
+    width: 100%;                       /* Take full width to allow centering */
+    margin-bottom: 30px;
+}
+/* Avatar Styling */
+.avatar-container {
+    position: relative;
+}
+
+.avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid #0084ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #fff;
+}
+.avatar-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(0, 132, 255, 0.3) 0%, transparent 70%);
+    z-index: 1;
+}
+
+.dev-text-group h3 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+.detail-item {
+    display: flex-right;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 5px;
+}
+.detail-label {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 2px;
+}
+.detail-value {
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+/* Special Online Status Glow */
+.status-online {
+    color: #00ff88 !important;
+    text-shadow: 0 0 12px rgba(0, 255, 136, 0.5);
+}
+
+/* Add a small blinking dot next to ONLINE */
+.status-online::before {
+    content: '●';
+    margin-right: 8px;
+    font-size: 0.8rem;
+    animation: blink 1.5s infinite;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.avatar-ring {
+    border: 1px dashed rgba(0, 132, 255, 0.4);
+    transition: all 0.4s ease;
+}
+/* Outer ring rotates clockwise */
+.dev-large-card:hover .avatar-ring:nth-child(1) {
+    animation: rotate-hud 5s linear infinite;
+    border-color: #00f2ff;
+    width: 115px;
+    height: 115px;
+}
+
+/* Inner ring rotates counter-clockwise */
+.dev-large-card:hover .avatar-ring:nth-child(2) {
+    animation: rotate-hud 8s linear infinite reverse;
+    border-style: solid;
+    border-top-color: transparent;
+    border-bottom-color: #00f2ff;
+    width: 130px;
+    height: 130px;
+}
+
+@keyframes rotate-hud {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+/* Name lights up on hover */
+.dev-large-card:hover .dev-name {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(0, 132, 255, 0.8), 0 0 20px rgba(0, 132, 255, 0.4);
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+}
+
+.avatar-ring:nth-child(2) { animation-delay: 1.5s; }
+
+@keyframes ring-expand {
+    0% { width: 100px; height: 100px; opacity: 0.8; }
+    100% { width: 160px; height: 160px; opacity: 0; }
+}
+.scan-line {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 132, 255, 0.15), transparent);
+    animation: scan-vertical 4s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes scan-vertical {
+    0% { top: -100px; }
+    100% { top: 100%; }
+}
+
+/* 2. Bio Section Styling */
+.dev-bio-container {
+    margin: 25px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 2px solid rgba(0, 132, 255, 0.5);
+}
+
+.bio-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    opacity: 0.5;
+    margin-bottom: 10px;
+}
+.bio-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 20px;
+}
+.stats-list li {
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+}
+
+.bio-content {
+    line-height: 1.7;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+/* System Grid */
+.dev-system-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.system-box {
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.system-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    opacity: 0.5;
+}
+
+.system-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.dev-profile-section {
+    position: relative;
+    width: 100%;
+    margin-top: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hide overflow outside slider */
+.dev-slider-wrapper {
+    width: 80%;
+    overflow: hidden;
+    padding-top: 10px
+}
+
+/* Locate this block in style.css */
+.dev-slider {
+    display: flex;
+    gap: 20px;
+    /* CHANGE THIS LINE BELOW */
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+/* Container spacing */
+.dev-dots-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 10px;
+    z-index: 10;
+    position: relative;
+}
+
+/* Base Dot - Semi-transparent glass look */
+.dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(0, 255, 255, 0.2); /* Cyan tint */
+    border: 1px solid rgba(0, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Hover State */
+.dot:hover {
+    background: rgba(0, 255, 255, 0.5);
+    transform: scale(1.3);
+}
+
+/* Active State - Glowing Cyan */
+.dot.active {
+    background: #00f2ff; /* Bright Electric Cyan */
+    width: 12px;
+    height: 12px;
+    border: 1px solid #ffffff;
+    box-shadow: 
+        0 0 15px #00f2ff, 
+        0 0 30px rgba(0, 242, 255, 0.4);
+    transform: scale(1.2);
+}
+.dev-large-card {
+    flex: 0 0 100%;
+    flex-shrink: 0;       /* full width per slide */
+    
+    transform: none !important;  /* reset scale */
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.4s ease;
+}
+
+.dev-slider::-webkit-scrollbar {
+    display: none;
+}
+
+/* The scanning laser effect */
+.dev-large-card::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 132, 255, 0.1) 45%,
+        rgba(0, 132, 255, 0.4) 50%,
+        rgba(0, 132, 255, 0.1) 55%,
+        transparent
+    );
+    pointer-events: none;
+    transition: none;
+}
+/* 4. Border Corner Lights */
+.dev-large-card::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    background: 
+        linear-gradient(to right, #0084ff 2px, transparent 2px) 0 0,
+        linear-gradient(to bottom, #0084ff 2px, transparent 2px) 0 0,
+        linear-gradient(to left, #0084ff 2px, transparent 2px) 100% 100%,
+        linear-gradient(to top, #0084ff 2px, transparent 2px) 100% 100%;
+    background-repeat: no-repeat;
+    background-size: 0px 0px;
+    transition: background-size 0.4s ease;
+}
+.dev-large-card:hover::after {
+    animation: scanline-sweep 3s linear infinite;
+}
+@keyframes scanline-sweep {
+    0% { top: -100%; }
+    100% { top: 100%; }
+}
+.dev-avatar-container img {
+    filter: drop-shadow(0 0 10px rgba(0, 132, 255, 0.5));
+    transition: transform 0.5s ease;
+}
+
+.dev-large-card:hover .dev-avatar-container img {
+    transform: scale(1.1) translateZ(30px); /* Lifts image forward */
+}
+
+/* Slight inactive effect */
+.dev-large-card {
+    opacity: 0.6;
+    transform: scale(0.92);
+    filter: blur(2px);
+}
+
+/* Active card */
+.dev-large-card.active {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+}
+/* Arrow buttons */
+.slider-btn {
+    position: absolute;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-size: 1.8rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    font-size: 28px;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+.left-btn {
+    left: 5%;
+}
+
+.right-btn {
+    right: 5%;
+}
+
+@keyframes pulse-dot {
+    0% { opacity: 1; transform: translateY(-50%) scale(1); }
+    50% { opacity: 0.3; transform: translateY(-50%) scale(1.2); }
+    100% { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+.dev-details-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    background: rgba(0, 132, 255, 0.05) !important;
+    padding: 20px !important;
+    border-radius: 8px !important;
+    border-right: none !important;
+    text-align: left !important;
+}
+.dev-details-grid .detail-item {
+    margin: 10px 0;
+    font-family: 'monospace';
+    letter-spacing: 1px;
+    display: block; /* Stack them vertically */
+}
+.detail-item span {
+    color: #fff;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 1000px) {
+    .glass-card.dev-large-card {
+        width: 95%;
+        padding: 30px;
+    }
+    .dev-body {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* Dev Card Enhancements */
+.dev-large-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+/* 1. Infinite Scanning Animation */
+.scan-line {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 132, 255, 0.1), transparent);
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0% { top: -100px; }
+    100% { top: 100%; }
+}
+
+/* 2. Avatar Pulse Animation */
+.dev-avatar-container {
+    position: relative;
+    z-index: 2;
+}
+
+.avatar-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(0, 132, 255, 0.5);
+    border-radius: 50%;
+    animation: ring-pulse 3s infinite;
+}
+
+.avatar-ring:nth-child(2) {
+    animation-delay: 1.5s;
+}
+
+@keyframes ring-pulse {
+    0% { width: 100px; height: 100px; opacity: 1; }
+    100% { width: 160px; height: 160px; opacity: 0; }
+}
+
+/* Simple lift and border glow - no 3D tilt */
+.dev-large-card:hover {
+    transform: translateY(-10px); 
+    border-color: rgba(0, 132, 255, 0.8);
+    background: rgba(10, 11, 15, 0.95);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        0 0 25px rgba(0, 132, 255, 0.2);
+}
+.dev-bio-reveal {
+    max-height: 0;
+    opacity: 0;
+    transition: all 0.5s ease;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.dev-large-card:hover .dev-bio-reveal {
+    max-height: 100px;
+    opacity: 1;
+}
+
+/* 4. Status Tag Animation */
+.status-online {
+    position: relative;
+    text-shadow: 0 0 8px #00ffcc;
+}
+.dev-large-card:hover .status-online {
+    animation: status-flicker 0.3s infinite;
+}
+@keyframes status-flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; transform: translateX(1px); }
+    100% { opacity: 1; }
+}
+
+
+/* Header Accent Line */
+.header-accent {
+    width: 0;
+    height: 2px;
+    background: #0084ff;
+    transition: width 0.8s ease;
+    margin-top: 5px;
+}
+
+.dev-large-card:hover .header-accent {
+    width: 100%;
+}
+/* Ensure the card allows absolute positioning for the icons */
+.dev-large-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 450px; /* Ensures all cards are the same height */
+    padding: 30px;
+}
+/* Icons Container */
+.card-socials {
+    margin-top: auto;   /* This is the magic: it pushes icons to the bottom */
+    padding-top: 20px;
+    display: flex;
+    gap: 20px;
+    justify-content: flex-start; /* Aligns icons with your text */
+    z-index: 10;
+}
+
+/* Icon Base Style */
+.social-icon {
+    color: rgba(255, 255, 255, 0.4); /* Faded by default */
+    font-size: 1.2rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+}
+
+/* Hover States with specific brand colors */
+.social-icon:hover {
+    transform: translateY(-3px) scale(1.1);
+}
+
+.social-icon:hover .fa-instagram { 
+    color: #e1306c; 
+    filter: drop-shadow(0 0 8px #e1306c); 
+}
+
+.social-icon:hover .fa-linkedin-in { 
+    color: #0077b5; 
+    filter: drop-shadow(0 0 8px #0077b5); 
+}
+
+.social-icon:hover .fa-x-twitter { 
+    color: #ffffff; 
+    filter: drop-shadow(0 0 8px #ffffff); 
+}
+.social-icon:hover .fa-github { 
+    color: #ffffff; 
+    filter: drop-shadow(0 0 8px #ffffff); 
+}
+/* --- Professional Terminal Footer --- */
+.terminal-footer {
+    position: relative;
+    width: 100%;
+    background: rgba(4, 4, 6, 0.98); /* Near-black for terminal feel */
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(0, 132, 255, 0.2);
+    padding: 50px 8% 30px 8%;
+    margin-top: 80px; /* Space from content above */
+    margin-bottom: 0 !important; /* NO gap below the footer */
+    z-index: 100;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* Brand & Status Styling */
+.logo-text {
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #fff;
+    font-size: 1.2rem;
+    
+}
+
+.footer-copy {
+    margin-top: 15px;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+
+
+.status-msg {
+    margin-top: 15px;
+    font-family: monospace;
+    font-size: 0.65rem;
+    color: #00ff88;
+    letter-spacing: 1px;
+}
+
+/* Social Icon Grid */
+.social-label {
+    font-size: 0.65rem;
+    color: rgba(0, 132, 255, 0.8);
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    text-align: right;
+}
+
+.social-grid {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+}
+
+.social-link {
+    position: relative;
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin-bottom: -45px;
+}
+
+.social-link:hover {
+    color: #fff;
+    transform: translateY(-5px);
+    border-color: #0084ff;
+    background: rgba(0, 132, 255, 0.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Decorative Footer Accent */
+.footer-accent-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #0084ff, transparent, #0084ff);
+    opacity: 0.5;
+}
+
+/* Responsive Handling */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .social-label, .social-grid {
+        justify-content: center;
+        text-align: center;
+    }
+}
+/* --- Professional Terminal Footer --- */
+.terminal-footer {
+    position: relative;
+    width: 100%;
+    background: rgba(4, 4, 6, 0.95); 
+    backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(0, 132, 255, 0.3);
+    padding: 40px 8% 30px 8%;
+    margin-top: 60px; 
+    margin-bottom: 40px; /* Forces it to touch the bottom */
+    z-index: 100;
+}
+
+/* Social Link Hover Effect - Specifically for Instagram */
+.social-link:hover .fa-instagram {
+    color: #E1306C; /* Instagram's signature color */
+    text-shadow: 0 0 15px rgba(225, 48, 108, 0.8);
+}
+
+/* Layout for Footer Content */
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-copy {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+/* Mail Button Specific Interaction */
+.mail-btn {
+    position: relative;
+}
+
+.mail-btn:hover {
+    color: #ffbd39 !important; /* Professional Amber/Gold color */
+    border-color: #ffbd39 !important;
+    background: rgba(255, 189, 57, 0.1) !important;
+    box-shadow: 0 0 20px rgba(255, 189, 57, 0.4);
+}
+
+/* Tooltip Styling */
+.tooltip {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: #0084ff;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.6rem;
+    font-family: monospace;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.mail-btn:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+/* Make the mail button feel interactive */
+.mail-btn:active {
+    transform: scale(0.85); /* Shrinks when clicked */
+    background: rgba(0, 255, 136, 0.2); /* Flashes green */
+    transition: 0.1s;
+}
+
+/* Tooltip appearing above the icon */
+.mail-btn {
+    position: relative;
+}
+
+.mail-btn .tooltip {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0084ff;
+    padding: 4px 8px;
+    font-size: 10px;
+    border-radius: 4px;
+    opacity: 0;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+.mail-btn:hover .tooltip {
+    opacity: 1;
+}
+/* Ensure Font Awesome is loaded (already in dashboard.html) */
+
+/* Specific GitHub Hover Color (optional) */
+.social-link[aria-label="GitHub"]:hover {
+    color: #fff !important;
+    border-color: #fff !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+/* Futuristic Info Button */
+#infoBtn {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 200, 255, 0.4);
+  background: radial-gradient(circle at top left, rgb(127, 37, 237), #002233);
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 2000;
+
+  box-shadow:
+    0 0 10px rgba(0, 200, 255, 0.6),
+    inset 0 0 10px rgba(255,255,255,0.15);
+
+  backdrop-filter: blur(6px);
+  transition: all 0.3s ease;
+}
+
+#infoBtn:hover {
+  transform: scale(1.15) rotate(10deg);
+  box-shadow:
+    0 0 20px rgba(0, 255, 255, 0.9),
+    0 0 40px rgba(0, 255, 255, 0.4);
+}
+
+/* Info Panel */
+#infoBox {
+  position: fixed;
+  bottom: 90px;
+  left: 30px;
+  background: rgba(10, 20, 40, 0.9);
+  border: 1px solid rgba(0, 200, 255, 0.4);
+  color: #eaffff;
+  padding: 14px 18px;
+  border-radius: 14px;
+  max-width: 280px;
+  font-size: 13px;
+  line-height: 1.6;
+
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 0 20px rgba(0, 200, 255, 0.3),
+    inset 0 0 10px rgba(255,255,255,0.05);
+
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+/* Active state */
+#infoBox.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+#infoBtn i {
+  font-style: italic;
+}
+
+/* related resource: style.css:472:1 */
+.back-btn { /* the element was button#backToTop */
+  top: auto;
+  bottom: 20px;
+  right: auto;
+  left: 20px;
+  position: fixed;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+ -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 20px;
+  border-radius: 8px; /* Matching the sharper card theme */
+  cursor: pointer;
+  z-index: 100;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+    }
+
+.back-btn:hover {
+    color: #fff;
+    border-color: #0084ff;
+    background: rgba(0, 132, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 132, 255, 0.3);
+    transform: translateY(-8px); /* Subtle "moving back" animation */
+}
