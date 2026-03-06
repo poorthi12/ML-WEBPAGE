@@ -7,7 +7,23 @@ from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
 from nltk.stem.porter import PorterStemmer
 import os
+# Create a local directory for NLTK data
+nltk_data_path = os.path.join(os.getcwd(), 'nltk_data')
+if not os.path.exists(nltk_data_path):
+    os.makedirs(nltk_data_path)
 
+# Tell NLTK to use this specific folder
+nltk.data.path.append(nltk_data_path)
+
+try:
+    from nltk.corpus import stopwords
+    stop_words = set(stopwords.words('english'))
+except LookupError:
+    # Download specifically to our local folder
+    nltk.download('punkt', download_dir=nltk_data_path)
+    nltk.download('stopwords', download_dir=nltk_data_path)
+    from nltk.corpus import stopwords
+    stop_words = set(stopwords.words('english'))
 # ==============================
 # NLTK Setup
 # ==============================
