@@ -25,7 +25,14 @@ document.addEventListener("DOMContentLoaded", () => {
         .then(res => res.json())
         .then(data => {
 
-            if (data.result.toLowerCase() === "spam") {
+            if (data.error) {
+                console.error("Backend error:", data.error);
+                status.innerText = "MODEL ERROR";
+                status.style.opacity = "1";
+                return;
+            }
+
+            if (data.result && data.result.toLowerCase() === "spam") {
                 triggerState('spam-alert', 'SYSTEM INFECTED: SPAM');
             } else {
                 triggerState('ham-alert', 'SECURE: HAM');

@@ -56,7 +56,7 @@ with open('model/spam_detection_model.pkl', 'rb') as f:
 # ==============================
 def transform_text(text):
     text = text.lower()
-    tokens = word_tokenize(text)
+    tokens = text.split()
 
     tokens = [i for i in tokens if i.isalnum()]
     tokens = [i for i in tokens if i not in stop_words]
