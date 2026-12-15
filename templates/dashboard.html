@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POORNA'S PROJECTS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=4) }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body style="overflow-y: auto !important; height: auto !important; min-height: 100vh !important;">
+    <canvas class="webgl"></canvas>
+
+    <div class="dashboard-container">
+        <button class="back-btn2" onclick="window.location.href='/'">
+            <span style="font-size: 1.2rem; line-height: 1;">&larr;</span>BACK
+        </button>
+        
+        <div class="header-section">
+            <p class="protocol-text">Web Technology // CSE Projects</p>
+            <h1>PROJECT<br>DASHBOARD</h1>
+        </div>
+
+        <div class="grid-container">
+            <div class="project-card" id="info-web-email-spam">
+                <div class="card-inner-content">
+                    <p class="status-tag">Web Technology</p>
+                    <h3 style="margin: 10px 0;">Air Book System</h3>
+                    <p class="bio-text">Implemented real-time seat locking to prevent duplicate selections by multiple users.</p>
+                </div>
+
+                <a class="project-open-btn" href="https://airbookofficial.vercel.app/login" target="_blank" rel="noopener noreferrer">
+                    <span>Visit Project</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="lightning-icon">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </a>
+             
+            </div>
+
+            <div class="project-card" id="info-web-pricevision">
+                <div class="card-inner-content">
+                    <p class="status-tag">Web Technology</p>
+                    <h3 style="margin: 10px 0;">Secure Share</h3>
+                    <p class="bio-text">Introduced secure file sharing with AES-256 encryption, private links, groups, and download limits.</p>
+                </div>
+                <a class="project-open-btn" href="https://secure-share-neon.vercel.app/" target="_blank" rel="noopener noreferrer">
+                    <span>Visit Project</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="lightning-icon">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="project-card" id="info-web-sentiment-1">
+                <div class="card-inner-content">
+                    <p class="status-tag">Web Technology</p>
+                    <h3 style="margin: 10px 0;">Streamly</h3>
+                    <p class="bio-text">Implemented AI-powered personalized video recommendations using watch history, likes, and interests.</p>
+                </div>
+                <a class="project-open-btn" href="https://streamly-eight-sandy.vercel.app/" target="_blank" rel="noopener noreferrer">
+                    <span>Visit Project</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="lightning-icon">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="project-card" id="info-web-sentiment-2">
+                <div class="card-inner-content">
+                    <p class="status-tag">Web Technology</p>
+                    <h3 style="margin: 10px 0;">Knowledge</h3>
+                    <p class="bio-text">Developed a personalized digital library with progress tracking, wishlists, and intelligent book discovery.</p>
+                </div>
+                <a class="project-open-btn" href="https://knowledge-three-self.vercel.app/" target="_blank" rel="noopener noreferrer">
+                    <span>Visit Project</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="lightning-icon">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="project-card" id="info-web-sentiment-3">
+                <div class="card-inner-content">
+                    <p class="status-tag">Web Technology</p>
+                    <h3 style="margin: 10px 0;">AttendEase</h3>
+                    <p class="bio-text">Implemented role-based attendance management with automated tracking, analytics, and secure student-teacher administration.</p>
+                </div>
+                <a class="project-open-btn" href="https://attendease-two-olive.vercel.app/" target="_blank" rel="noopener noreferrer">
+                    <span>Visit Project</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="lightning-icon">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="project-card" id="info-web-sentiment-4">
+                <div class="card-inner-content">
+                    <p class="status-tag">Web Technology</p>
+                    <h3 style="margin: 10px 0;">Campus Lost And Found System</h3>
+                    <p class="bio-text">Developed a full-stack campus lost-and-found platform featuring automated item matching, REST APIs, and centralized MongoDB management. </p>
+                </div>
+                <a class="project-open-btn" href="https://github.com/poorthi12/SMART-CAMPUS-LOST-AND-FOUND-SYSTEM" target="_blank" rel="noopener noreferrer">
+                    <span>Visit Project</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="lightning-icon">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="mini-projects-section">
+            <div class="research-header">
+                <span class="prefix">SRINIVAS UNIVERSITY</span>
+                <h2>MINI_PROJECTS</h2>
+                <div class="thick-line"></div>
+            </div>
+
+            <div class="industrial-row">
+                <div class="research-card" id="info-mini-latent">
+                    <div class="amber-glow-line"></div>
+                    <div class="card-left">
+                        <span class="unit-code">PRJT_01</span>
+                        <div class="vertical-divider"></div>
+                    </div>
+                    <div class="card-main">
+                        <div class="card-top">
+                            <span class="category">INTENT_CLASSIFICATION</span>
+                            
+                        </div>
+                        <h3>AI-Powered Smart<br>Campus Assistant</h3>
+                        <p>Developed an ML-powered campus chatbot integrating NLP, MongoDB, and Flask APIs for real-time academic information retrieval.    </p>
+
+                        <button class="industrial-open-btn" onclick="window.open('two.html','_blank')">
+                            <div class="btn-shutter"></div>
+                            <span class="btn-text">VIEW_MODEL</span>
+                            <div class="btn-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline>
+                                </svg>
+                            </div>
+                        </button>
+
+                    </div>
+                    <div class="hover-details">
+                        <div class="detail-item">01 : <span>POORNA DINESH HD</span></div>
+                        <div class="detail-item">02 : <span>DHEEMANTH D B</span></div>
+                        <div class="detail-item">03 : <span>MAZHUM</span></div>
+                        <div class="detail-item">04: <span>DEEPAK SHANKAR PATGAR</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="industrial-row">
+                <div class="research-card" id="info-mini-clean">
+                    <div class="amber-glow-line"></div>
+                    <div class="card-left">
+                        <span class="unit-code">PRJT_02</span>
+                        <div class="vertical-divider"></div>
+                    </div>
+                    <div class="card-main">
+                        <div class="card-top">
+                            <span class="category">SPAM_SENTINEL</span>
+                        </div>
+                        <h3>Email-Spam<br>Classifier</h3>
+                        <p>Classifies a message as spam or ham using text preprocessing and a trained machine learning model. Try a message and see the prediction confidence.</p>
+                        <button class="industrial-open-btn" onclick="window.open('two.html','_blank')">
+                        <div class="btn-shutter"></div>
+                        <span class="btn-text">VIEW_MODEL</span>
+                        <div class="btn-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+
+
+                    </div>
+                    <div class="hover-details">
+                    <div class="detail-item">Name : <span>POORNA DINESH HD</span></div>
+                    <div class="detail-item">Role :<span>Lead Architect</span></div>
+                    <div class="detail-item">Dept : <span>Neural Ops</span></div>
+                    <div class="detail-item">Clearance : <span>Level 5</span></div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <section class="aiml-showcase-section university-major-section" aria-labelledby="university-major-title">
+            <div class="aiml-showcase-heading">
+                <p class="aiml-showcase-kicker">SRINIVAS UNIVERSITY // ACADEMIC WORK</p>
+                <h2 id="university-major-title">MAJOR PROJECT</h2>
+                <p>B.Tech in Artificial Intelligence &amp; Machine Learning.</p>
+            </div>
+
+            <article class="university-major-card" id="info-aiml-major" aria-labelledby="university-major-card-title">
+                <div class="major-project-card-header">
+                    <span class="major-project-university"><span aria-hidden="true"></span> SRINIVAS UNIVERSITY</span>
+                    <span class="major-project-index">ACADEMIC PROJECT <b>01</b></span>
+                </div>
+
+                <div class="major-project-hero">
+                    <div class="major-project-mark" aria-hidden="true">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>MAJOR<br>PROJECT</span>
+                    </div>
+                    <div class="major-project-intro">
+                        <p class="major-project-program">B.TECH <span>//</span> ARTIFICIAL INTELLIGENCE &amp; MACHINE LEARNING</p>
+                        <h3 id="university-major-card-title">AIML Major Project</h3>
+                        <p>Major project for the Artificial Intelligence &amp; Machine Learning program at Srinivas University.</p>
+                    </div>
+                </div>
+
+                <div class="major-project-details" aria-label="Academic project details">
+                    <div>
+                        <span>INSTITUTION</span>
+                        <strong>Srinivas University</strong>
+                    </div>
+                    <div>
+                        <span>PROGRAM</span>
+                        <strong>B.Tech in Artificial Intelligence &amp; Machine Learning</strong>
+                    </div>
+                    <div>
+                        <span>PROJECT LEVEL</span>
+                        <strong>University Major Project</strong>
+                    </div>
+                </div>
+
+                <div class="major-project-card-footer">
+                    <div class="major-project-footer-reveal">
+                        <a class="major-project-view-btn" href="/two.html" target="_blank" rel="noopener noreferrer">
+                            <span>VIEW PROJECT</span>
+                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="aiml-showcase-section" aria-labelledby="aiml-showcase-title">
+            <div class="aiml-showcase-heading">
+                <p class="aiml-showcase-kicker">FEATURED BUILD // AI &amp; MACHINE LEARNING</p>
+                <h2 id="aiml-showcase-title">PROJECT SPOTLIGHT</h2>
+                <p>A closer look at one of my applied machine learning projects.</p>
+            </div>
+
+            <article class="aiml-project-card" id="info-email-spam">
+                <div class="aiml-project-icon" aria-hidden="true">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+
+                <div class="aiml-project-copy">
+                    <div class="aiml-project-meta">
+                        <span>NLP // TEXT CLASSIFICATION</span>
+                        <span class="aiml-project-status"><span></span> LIVE DEMO</span>
+                    </div>
+                    <h3>Email Spam Classifier</h3>
+                    <p>
+                        Classifies a message as spam or ham using text preprocessing and a trained
+                        machine learning model. Try a message and see the prediction confidence.
+                    </p>
+                    <div class="aiml-project-tech" aria-label="Technologies used">
+                        <span>PYTHON</span>
+                        <span>TF-IDF</span>
+                        <span>SCIKIT-LEARN</span>
+                        <span>FLASK</span>
+                    </div>
+                </div>
+
+                <a class="aiml-project-cta" href="/SpamOrHam.html">
+                    <span>TRY THE PROJECT</span>
+                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+            </article>
+
+            <div class="aiml-project-grid" aria-label="More AI and machine learning projects">
+                <article class="aiml-project-card" id="info-pricevision">
+                    <div class="aiml-project-icon" aria-hidden="true"><i class="fas fa-house"></i></div>
+                    <div class="aiml-project-copy">
+                        <div class="aiml-project-meta">
+                            <span>MACHINE LEARNING // REGRESSION</span>
+                            <span class="aiml-project-status is-upcoming"><span></span> COMING SOON</span>
+                        </div>
+                        <h3>PriceVision</h3>
+                        <p>Predicts house prices using machine learning regression models.</p>
+                        <div class="aiml-project-tech" aria-label="Technologies used">
+                            <span>PYTHON</span><span>REGRESSION</span><span>SCIKIT-LEARN</span>
+                        </div>
+                    </div>
+                    <a class="aiml-project-cta" href="/two.html"><span>VIEW PROJECT</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="aiml-project-card" id="info-sentiment-engine">
+                    <div class="aiml-project-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></div>
+                    <div class="aiml-project-copy">
+                        <div class="aiml-project-meta">
+                            <span>NLP // SENTIMENT ANALYSIS</span>
+                            <span class="aiml-project-status is-upcoming"><span></span> COMING SOON</span>
+                        </div>
+                        <h3>Sentiment Engine</h3>
+                        <p>Analyzes social media text to identify sentiment and emotional tone.</p>
+                        <div class="aiml-project-tech" aria-label="Technologies used">
+                            <span>PYTHON</span><span>NLP</span><span>TEXT CLASSIFICATION</span>
+                        </div>
+                    </div>
+                    <a class="aiml-project-cta" href="/two.html"><span>VIEW PROJECT</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="aiml-project-card" id="info-latent-space">
+                    <div class="aiml-project-icon" aria-hidden="true"><i class="fas fa-diagram-project"></i></div>
+                    <div class="aiml-project-copy">
+                        <div class="aiml-project-meta">
+                            <span>DEEP LEARNING // EMBEDDINGS</span>
+                            <span class="aiml-project-status is-upcoming"><span></span> COMING SOON</span>
+                        </div>
+                        <h3>Latent Space Explorer</h3>
+                        <p>Explores high-dimensional vector embeddings and their cluster structure.</p>
+                        <div class="aiml-project-tech" aria-label="Technologies used">
+                            <span>PYTHON</span><span>EMBEDDINGS</span><span>VISUALIZATION</span>
+                        </div>
+                    </div>
+                    <a class="aiml-project-cta" href="/two.html"><span>VIEW PROJECT</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="aiml-project-card" id="info-clean-stream">
+                    <div class="aiml-project-icon" aria-hidden="true"><i class="fas fa-filter"></i></div>
+                    <div class="aiml-project-copy">
+                        <div class="aiml-project-meta">
+                            <span>DATA ENGINEERING // NLP</span>
+                            <span class="aiml-project-status is-upcoming"><span></span> COMING SOON</span>
+                        </div>
+                        <h3>Clean-Stream Pipeline</h3>
+                        <p>Cleans and tokenizes multi-source text data for downstream LLM workflows.</p>
+                        <div class="aiml-project-tech" aria-label="Technologies used">
+                            <span>PYTHON</span><span>DATA PREP</span><span>TOKENIZATION</span>
+                        </div>
+                    </div>
+                    <a class="aiml-project-cta" href="/two.html"><span>VIEW PROJECT</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="aiml-project-card" id="info-rag-assistant">
+                    <div class="aiml-project-icon" aria-hidden="true"><i class="fas fa-brain"></i></div>
+                    <div class="aiml-project-copy">
+                        <div class="aiml-project-meta">
+                            <span>GENERATIVE AI // RAG</span>
+                            <span class="aiml-project-status is-upcoming"><span></span> COMING SOON</span>
+                        </div>
+                        <h3>RAG Knowledge Assistant</h3>
+                        <p>Uses retrieved document context to support grounded language-model responses.</p>
+                        <div class="aiml-project-tech" aria-label="Technologies used">
+                            <span>LLMS</span><span>RETRIEVAL</span><span>RAG</span>
+                        </div>
+                    </div>
+                    <a class="aiml-project-cta" href="/two.html"><span>VIEW PROJECT</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </article>
+
+                <article class="aiml-project-card" id="info-model-evaluation">
+                    <div class="aiml-project-icon" aria-hidden="true"><i class="fas fa-chart-simple"></i></div>
+                    <div class="aiml-project-copy">
+                        <div class="aiml-project-meta">
+                            <span>MACHINE LEARNING // EVALUATION</span>
+                            <span class="aiml-project-status is-upcoming"><span></span> COMING SOON</span>
+                        </div>
+                        <h3>Model Evaluation Lab</h3>
+                        <p>Compares model predictions with task-specific metrics to guide iteration.</p>
+                        <div class="aiml-project-tech" aria-label="Technologies used">
+                            <span>MODEL METRICS</span><span>VALIDATION</span><span>PYTHON</span>
+                        </div>
+                    </div>
+                    <a class="aiml-project-cta" href="/two.html"><span>VIEW PROJECT</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </article>
+            </div>
+        </section>
+
+        <div class="dev-profile-section">
+            <div class="dev-section-header">
+                <span class="header-prefix">PROFILE</span>
+                <h2 class="header-title">PROJECT_DEV</h2>
+                <div class="header-line"></div>
+            </div>
+                <div class="dev-card-wrapper">
+
+            <div class="glass-card dev-large-card">
+                <div class="card-inner-content">
+                    <div class="dev-body">
+
+                        <div class="dev-identity-row">
+                            <div class="dev-avatar-container">
+                                <img class="dev-avatar-photo"
+                                     src="{{ url_for('static', filename='images/poorna_profile.jpeg') }}"
+                                     alt="Poorna Dinesh">
+                            </div>
+
+                            <div class="dev-identity-text">
+                                <h3 class="dev-name">POORNA DINESH HD</h3>
+                                <p class="dev-role">Machine Learning Engineer</p>
+                                <p class="dev-education">B.Tech in Artificial Intelligence &amp; Machine Learning</p>
+                            </div>
+                        </div>
+
+                        <div class="dev-objective-block">
+                            <p class="bio-label">PROFILE FOCUS</p>
+                            <p class="bio-content">
+                                I’m currently working with machine learning, deep learning, artificial neural networks (ANNs), and large language models (LLMs) using retrieval-augmented generation (RAG). My work includes data preprocessing, exploratory data analysis (EDA), model evaluation, and building scalable models from real-world data.
+                            </p>
+                        </div>
+
+                        <div class="dev-system-grid">
+                            <div class="system-box">
+                                <span class="system-label">SPECIALIZATION</span>
+                                <span class="system-value">Model Development</span>
+                            </div>
+
+                            <div class="system-box">
+                                <span class="system-label">STATUS</span>
+                                <span class="system-value status-online"><span class="status-dot" aria-hidden="true"></span>INTERN @ Cynaris Solutions</span>
+                            </div>
+
+                            <div class="system-box">
+                                <span class="system-label">LOCATION</span>
+                                <span class="system-value">KARNATAKA</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="card-socials">
+                    <a class="dev-profile-link" href="{{ url_for('profile') }}">
+                        <span>VIEW FULL PROFILE</span>
+                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+                
+        
+    </div>
+    
+
+    <button id="backToTop" class="back-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="display: none;">
+        <span style="font-size: 1.2rem; line-height: 1;">&uarr;</span>
+    </button>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+    <script type="module" src="/static/js/main.js"></script>
+    <div class="chatbot-container">
+    <button class="chatbot-trigger" aria-label="Open Chat" onclick="window.open('two.html','_blank')">
+        <span class="pulse-ring"></span>
+        <span class="pulse-ring"></span>
+        
+        <div class="ai-core-icon">
+            <div class="core-center"></div>
+            <div class="orbit-ring"></div>
+            <div class="orbit-ring"></div>
+            <div class="glitch-layers">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </button>
+</div>
+<footer class="terminal-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <div class="footer-logo">
+                <span class="logo-text">PROJECTS_CORE</span>
+            </div>
+            <p class="status-msg">© 2026 ALL RIGHTS RESERVED // WEB DESIGNED BY @ POORNA DINESH H D</p>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span class="footer-copy">AIML & Deep Learning models deployed in real-time,</br> bridging cutting-edge research with interactive,</br> production-ready applications. Explore predictive,</br> classification, and intelligent systems all in one place.</span>
+            </div>
+        </div>
+
+        <div class="footer-socials">
+            <p class="social-label">CONNECT_VIA_NETWORK:</p>
+            <div class="social-grid">
+                <a href="https://github.com/poorthi12" target="_blank" class="social-link" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                    <span class="link-glow"></span>
+                </a>
+                <a href="https://instagram.com/poorna.hd" target="_blank" class="social-link" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span class="link-glow"></span>
+                </a>
+                <a href="https://www.linkedin.com/in/poorna-dinesh-hd-73a491185?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-link" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                    <span class="link-glow"></span>
+                </a>
+                <a href="https://www.facebook.com/IPHDS" target="_blank" class="social-link" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    <span class="link-glow"></span>
+                </a>
+                <a href="https://x.com/yourprofile" target="_blank" class="social-link" aria-label="X">
+                    <i class="fab fa-x-twitter"></i>
+                    <span class="link-glow"></span>
+                </a>
+                <a href="https://mail.google.com/mail/u/0/?hl=en#inbox?compose=GTvVlcSDbSXNvXfPCnFsdqpJwWClJZbvrCPRDjWQVBnVlPVLkdQBKLpxtrHbVRtszFhRvbJjkNpMP" target="_blank"
+                    class="social-link mail-btn" 
+                    id="contactMail">
+                    <i class="fas fa-envelope"></i>
+                    <span class="tooltip">OPEN_MAIL_CLIENT</span>
+                    <span class="link-glow"></span>
+                </a>
+        </div>
+        <button id="infoBtn">&#x1D456;</button>
+        <div id="infoBox">
+            <span>DEV'S INFO</span><br>
+            This website is the result of my own creativity and hard work.
+            It was designed and developed solely by Poorna Dinesh HD, without any external help.
+
+            Every project displayed on the dashboard and chat bot is created by me independently.
+
+            This work is not AI-generated and was not built by following YouTube videos or copied designs.
+            It represents my own imagination, learning, and effort.
+        </div>
+    </div>
+    
+    <div class="footer-accent-line"></div>
+</footer>
+<script>
+window.onscroll = function() {
+    const link = document.getElementById("backToTop");
+    
+    // Check if user is near the bottom of the page
+    // window.innerHeight + window.scrollY = current position
+    // document.body.offsetHeight = total height of page
+    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 100) {
+        link.style.display = "block";
+    } else {
+        link.style.display = "none";
+    }
+};
+</script>
+</body>
+</html>

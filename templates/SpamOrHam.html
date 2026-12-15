@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPAM vs HAM // NEURO-VOID</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/spam_ham.css') }}">
+</head>
+
+<body>
+    <div class="bg-wrapper"></div>
+    <div class="text-marks"></div> 
+    <div class="watermark-layer medium-marks"></div>
+    <div class="main-container">
+        <div class="blob-wrapper" id="mainBlob">
+            <h1 class="glitch-text">SMS_SPAM_DETECTION</h1>
+            <textarea id="userInput" placeholder="DROP TEXT HERE..."></textarea>
+            <button id="analyzeBtn">RUN_ANALYSIS</button>
+        </div>
+
+        <div id="statusOverlay" class="status-text">SYSTEM READY</div>
+
+        <div class="vertical-spacer"></div>
+        <h2 class="section-heading">MODELS_RULE</h2>
+        <div class="image-section">
+            <div class="glass-card-img">
+                <img src="{{ url_for('static', filename='images/image1.jpg') }}" alt="Data Stream 1">
+                <div class="img-label">// HAM WORDS</div>
+            </div>
+            <div class="glass-card-img1">
+                <img src="{{ url_for('static', filename='images/image2.jpg') }}" alt="Data Stream 2">
+                <div class="img-label">// SPAM WORDS</div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="neuro-footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3 class="footer-title">// INFO</h3>
+                    <p>This model is created with a limited dataset, so it may not recognize all spam words, but it performs accurately on the trained data. The images above show which words the model considers spam and ham( In perticular patterns,ex:Some Words repeated many times ). This is SMS text-based spam detection system. To check the MODEL performance open the data from the link copy the Spam/Ham Text And paste inside the textbox.</p>
+                </div>
+                <div class="footer-data">
+                    <h3 class="footer-title">// CORE_DATASET</h3>
+                    <p>This model was trained using the open-source SMS Spam Collection dataset.</p>
+                    <a href="https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset" target="_blank" class="data-link">ACCESS_SOURCE_DATA</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; NO COPY RIGHTS
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="{{ url_for('static', filename='js/spam_ham.js') }}"></script>
+</body>
+</html>

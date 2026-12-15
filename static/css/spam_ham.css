@@ -1,0 +1,420 @@
+:root {
+    --bg: #050505;
+    --primary: #ffffff;
+    --spam-red: #ff003c;
+    --ham-green: #00ff6a;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--primary);
+    font-family: 'Courier New', monospace;
+    height: 100vh;
+    margin: 0;
+    display: block;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+    min-height: 100vh;
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The "Anti-Rectangle" Morphing Shape */
+.blob-wrapper {
+    position: relative;
+    width: 450px;
+    height: 450px;
+    background: var(--primary);
+    color: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation: liquid 10s ease-in-out infinite alternate;
+    box-shadow: 0 0 60px rgba(255,255,255,0.1);
+    z-index: 5;
+}
+
+@keyframes liquid {
+    0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    50% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%; }
+    100% { border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%; }
+}
+
+textarea {
+    width: 250px;
+    height: 120px;
+    background: rgba(0,0,0,0.05);
+    border: 2px solid var(--bg);
+    border-radius: 15px; /* Slight roundness but not a boxy feel */
+    padding: 15px;
+    font-family: inherit;
+    font-weight: bold;
+    resize: none;
+    outline: none;
+}
+
+button {
+    margin-top: 25px;
+    padding: 15px 30px;
+    background: var(--bg);
+    color: var(--primary);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 900;
+    letter-spacing: 3px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+
+/* Response States */
+body.spam-alert { background-color: var(--spam-red); }
+body.ham-alert { background-color: var(--ham-green); }
+
+.spam-alert .blob-wrapper { background: #000; color: #fff; }
+.ham-alert .blob-wrapper { background: #000; color: #fff; }
+
+
+.bg-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2; /* Set to -2 so text-marks (-1) sits on top of it */
+    background: var(--bg);
+}
+
+.watermark-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: drift 100s linear infinite;
+    /* This handles the smooth disappearance */
+    transition: opacity 0.8s ease-in-out; 
+    opacity: 0.9;
+}
+/* 1. THE TINY GAPS: Micro-doodles every 40px */
+.micro-dense {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='white' stroke-width='0.8' stroke-opacity='0.25'%3E%3Cpath d='M2 2l2 2m-2 0l2-2M20 10h2v2h-2zM35 30l-3 1 1 3z'/%3E%3Ccircle cx='10' cy='30' r='1'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 150px 100px;
+    opacity: 0.9;
+}
+
+/* 2. THE THEME: Mid-size Spam/Ham icons every 150px */
+/* 2. THE THEME: Mid-size Spam/Ham icons every 150px */
+.medium-marks {
+    position: fixed; /* Ensures it stays in the background */
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='white' stroke-width='1.2' stroke-opacity='0.15'%3E%3Cpath d='M20 20h20l-10 15z' transform='rotate(15 30 25)'/%3E%3Cpath d='M100 30l15 5v10c0 10-15 15-15 15s-15-5-15-15v-10z'/%3E%3Cpath d='M40 100l10-15 10 15z'/%3E%3Cpath d='M110 110h20v12h-20zM110 112l10 6 10-6'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 300px 300px;
+    
+    /* This makes them float */
+    animation: drift 80s linear infinite reverse; 
+    opacity: 1;
+}
+
+/* Ensure drift animation exists */
+@keyframes drift {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 1000px; }
+}
+
+/* State Reactions: Make the whole background pulse */
+.spam-alert .watermark-layer {
+    stroke: var(--spam-red) !important;
+    filter: drop-shadow(0 0 5px var(--spam-red));
+    background-color: rgba(255, 0, 60, 0.1);
+}
+
+.ham-alert .watermark-layer {
+    stroke: var(--ham-green) !important;
+    filter: drop-shadow(0 0 5px var(--ham-green));
+    background-color: rgba(0, 255, 106, 0.1);
+}
+
+/* 2. THE FLOATING ANIMATION */
+@keyframes drift {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 1000px 1000px;
+    }
+}
+/* Hide watermarks when an alert is active */
+.spam-alert .watermark-layer,
+.ham-alert .watermark-layer {
+    opacity: 0;
+    transition: opacity 0.4s ease; /* Smooth fade out */
+}
+/* Hide all watermark layers during alerts */
+.spam-alert .watermark-layer,
+.ham-alert .watermark-layer {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Ensure the body background transitions smoothly */
+body {
+    background-color: var(--bg);
+    color: var(--primary);
+    font-family: 'Courier New', monospace;
+    /* CHANGE 1: Remove fixed height so page can grow */
+    min-height: 100vh; 
+    margin: 0;
+    padding: 0;
+    /* CHANGE 2: Set to block so elements stack naturally */
+    display: block; 
+    overflow-x: hidden;
+    overflow-y: auto !important; 
+    transition: background-color 0.4s ease;
+}   
+
+/* Target the background wrapper to show the alert color */
+.spam-alert .bg-wrapper {
+    background-color: var(--spam-red);
+}
+
+.ham-alert .bg-wrapper {
+    background-color: var(--ham-green);
+}
+/* 4. THE TEXT: "SPAM" and "HAM" text drifting in the background */
+.text-marks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1; /* Keep it behind everything */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ctext x='20' y='50' fill='white' fill-opacity='0.12' font-family='monospace' font-weight='bold' font-size='20'%3ESPAM%3C/text%3E%3Ctext x='100' y='150' fill='white' fill-opacity='0.10' font-family='monospace' font-weight='bold' font-size='20'%3EHAM%3C/text%3E%3C/svg%3E");
+    background-size: 250px 250px;
+    animation: drift 60s linear infinite;
+    opacity: 1;
+}
+/* Ensure textarea text turns white during alerts */
+.spam-alert textarea,
+.ham-alert textarea {
+    color: #ffffff !important;
+    border-color: #ffffff;
+    transition: color 0.4s ease, border-color 0.4s ease;
+}
+/* Change status text to black during the Ham (green) alert */
+.ham-alert .status-text {
+    color: #000000;
+    opacity: 1 !important; /* Make it fully visible */
+    transition: color 0.4s ease; /* Smooth transition with the background */
+}
+/* Invert button colors during Spam or Ham alerts */
+.spam-alert button,
+.ham-alert button {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    transform: scale(1.1) rotate(-2deg);
+}
+
+/* Ensure the hover effect still feels punchy during alerts */
+/* 1. Unlock Scroll */
+body {
+    overflow-y: auto !important; /* Allow scrolling down */
+    overflow-x: hidden;
+    height: auto;
+    min-height: 100vh;
+}
+.vertical-spacer {
+    height: 50vh; /* Adjust this: 40vh means 40% of the screen height */
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-top: 10vh; /* Keeps the blob from hitting the top */
+    position: relative;
+    z-index: 1;
+}
+/* 2. Image Section Styling */
+.image-section {
+    margin-bottom: 100px; /* Space at the very bottom of the page */
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    /* Add a fade-in animation so they don't just appear */
+    animation: fadeInUp 1.5s ease-out; 
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glass-card-img {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    border-radius: 20px;
+    width: 450px; /* Made them slightly bigger for better impact */
+    transition: all 0.4s ease;
+}
+.glass-card-img1 {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    border-radius: 20px;
+    width: 450px; /* Made them slightly bigger for better impact */
+    transition: all 0.4s ease;
+}
+
+.glass-card-img:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(0, 255, 106, 0.2); /* Neon glow on hover */
+    border-color: var(--ham-green);
+}
+.glass-card-img1:hover {
+    transform: translateY(-10px);
+    border-color: var(--spam-red);
+    box-shadow: 0 0 40px rgba(248, 245, 246, 0.15);
+}
+.glass-card-img img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    opacity: 0.8;
+    filter: grayscale(0.5); /* Makes them look more techy */
+    transition: 0.3s;
+}
+.glass-card-img1 img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    opacity: 0.8;
+    filter: grayscale(0.5); /* Makes them look more techy */
+    transition: 0.3s;
+}
+.glass-card-img1:hover img {
+    opacity: 1;
+    filter: grayscale(0);
+}
+.glass-card-img1:hover img {
+    opacity: 1;
+    filter: grayscale(0);
+}
+.img-label {
+    color: var(--primary);
+    font-size: 0.7rem;
+    margin-top: 10px;
+    letter-spacing: 2px;
+    text-align: left;
+}
+/* Footer Styles */
+.neuro-footer {
+    width: 100%;
+    margin-top: 100px;
+    background: rgba(10, 10, 10, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 60px 0;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+}
+
+.footer-title {
+    color: var(--primary);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.footer-info p {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: justify;
+}
+
+.footer-data p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 20px;
+}
+
+/* Futuristic Button in Footer */
+.data-link {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid var(--ham-green);
+    color: var(--ham-green);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.data-link:hover {
+    background: var(--ham-green);
+    color: #000;
+    box-shadow: 0 0 20px var(--ham-green);
+    transform: scale(1.05);
+}
+
+.footer-bottom {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 5px;
+}
+
+/* Responsive fix for small screens */
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.status-text {
+    position: relative; /* Changed from absolute to stop overlapping */
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: 0.3;
+    text-align: center;
+}

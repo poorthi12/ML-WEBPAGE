@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b12">
+    <meta name="description" content="Professional profile of Poorna Dinesh HD, an AI and machine learning engineer focused on practical machine learning, NLP, and LLM applications.">
+    <title>Poorna Dinesh HD | AI &amp; Machine Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css', v=39) }}">
+</head>
+<body class="profile-page bio-writing-pending">
+    <div class="profile-shell">
+        <header class="profile-nav">
+            <a class="back-button" href="{{ url_for('home') }}" aria-label="Go back">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i><span>Back</span>
+            </a>
+            <a class="profile-brand" href="{{ url_for('home') }}" aria-label="Poorna Dinesh home">
+                <span class="brand-mark">PD</span>
+                <span>POORNA DINESH <small>AI / ML</small></span>
+            </a>
+            <nav class="profile-nav-links" aria-label="Main navigation">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="{{ url_for('dashboard') }}">Projects</a>
+            </nav>
+            <a class="nav-contact" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=myselfpoornagowda%40gmail.com" target="_blank" rel="noopener noreferrer">Let's talk <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </header>
+
+        <main>
+            <section class="profile-hero" aria-labelledby="profile-name">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span></span> AI &amp; MACHINE LEARNING ENGINEER</p>
+                    <h1 id="profile-name">Poorna<br><span>Dinesh HD</span></h1>
+                    <p class="hero-summary">I build practical machine learning solutions, explore language models, and turn real-world data into useful applications.</p>
+                    <div class="hero-meta">
+                        <span><i class="fas fa-location-dot" aria-hidden="true"></i> Karnataka, India</span>
+                        <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> Srinivas University</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=myselfpoornagowda%40gmail.com" target="_blank" rel="noopener noreferrer">Get in touch <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <a class="button button-secondary" href="{{ url_for('dashboard') }}">Explore my projects <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="hero-portrait-wrap">
+                    <div class="portrait-orbit" aria-hidden="true"></div>
+                    <img class="hero-portrait" src="{{ url_for('static', filename='images/poorna_profile.jpeg') }}" alt="Portrait of Poorna Dinesh HD">
+                    <div class="portrait-caption"><span class="availability-dot"></span><span>Machine Learning Intern</span></div>
+                    
+                </div>
+
+            </section>
+
+            <section class="profile-section about-section" id="about" aria-labelledby="about-title">
+                <div class="section-heading">
+                    <p class="section-kicker">ABOUT ME</p>
+                    <h2 id="about-title">Curious by nature.<br><span>Driven to understand.</span></h2>
+                </div>
+                <div class="about-copy">
+                    <p>My journey into technology began with curiosity. While most people around me were fascinated by using mobile phones, computers, and televisions, I was more interested in understanding what happened behind the screen. I often wondered how these devices worked, what components powered them, how they communicated with one another, and how different technologies came together to make everything possible.</p>
+                    <p>That childhood curiosity gradually shaped me into the technology enthusiast I am today.</p>
+                    <p>I have a strong passion for exploring technology across multiple domains, including Networking, Cybersecurity, System Hardware, Software Development, Robotics, Automation and Intelligent Systems. I love understanding how things work at their core, building solutions from scratch, and transforming ideas into practical, real-world applications.</p>
+                    <p>Over the past two years, I have been actively building end-to-end projects, gaining hands-on experience in designing, developing, integrating, and deploying applications from the ground up. I particularly enjoy building smarter devices and intelligent systems that combine technology, automation, and innovation to solve real-world problems.</p>
+                    <p>For me, technology is not limited to a single domain. It's about understanding the entire ecosystem — from hardware and networks to software and intelligence — and exploring how they work together.</p>
+                    <p>My curiosity continues to drive me to experiment, build, break, learn, and innovate. I believe the future belongs to those who continuously explore, adapt, and create. I am always excited to learn emerging technologies, take on new challenges, and turn innovative ideas into reality.</p>
+                    <p class="about-statement">I don't just want to use technology; I want to understand it, build it, and make it smarter.</p>
+                </div>
+            </section>
+
+            <section class="profile-section experience-section" id="experience" aria-labelledby="experience-title">
+                <div class="section-heading section-heading-row">
+                    <div><p class="section-kicker">WHERE I’M LEARNING AND BUILDING</p><h2 id="experience-title">Experience &amp; education</h2></div>
+                        
+                </div>
+                <div class="timeline">
+                    <article class="timeline-entry">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-date">CURRENT</div>
+                        <div class="timeline-content">
+                            <p class="entry-type">INDUSTRY EXPERIENCE</p>
+                            <h3>Machine Learning Intern</h3>
+                            <p class="entry-place">Cynaris Solutions</p>
+                            <p class="entry-description">Building experience across machine learning workflows, including data preparation, exploratory analysis, model development, and evaluation.</p>
+                        </div>
+                        <span class="entry-number">01</span>
+                    </article>
+                    <article class="timeline-entry">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <div class="timeline-date">UNDERGRADUATE</div>
+                        <div class="timeline-content">
+                            <p class="entry-type">EDUCATION</p>
+                            <h3>B.Tech, Artificial Intelligence &amp; Machine Learning</h3>
+                            <p class="entry-place">Srinivas University</p>
+                            <p class="entry-description">Developing a foundation in AI and machine learning through coursework and academic project work.</p>
+                        </div>
+                        <span class="entry-number">02</span>
+                    </article>
+                </div>
+            </section>
+
+            <section class="profile-section skills-section" id="skills" aria-labelledby="skills-title">
+                <div class="section-heading section-heading-row">
+                    <div><p class="section-kicker">TOOLS &amp; AREAS OF INTEREST</p><h2 id="skills-title">What I work with</h2></div>
+                    
+                </div>
+                <div class="skills-layout">
+                    <article class="skill-card skill-card-featured">
+                        <span class="skill-card-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
+                        <p class="entry-type">01 / CORE AREAS</p>
+                        <h3>Machine learning, from data to model.</h3>
+                        <p>Model development, data preprocessing, feature engineering, and model evaluation.</p>
+                        <div class="skill-tags"><span>Machine Learning</span><span>Deep Learning</span><span>Neural Networks</span><span>Data Analysis</span><span>Model Evaluation</span></div>
+                    </article>
+                    <article class="skill-card">
+                        <span class="skill-card-icon"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                        <p class="entry-type">02 / INTELLIGENT SYSTEMS</p>
+                        <h3>Language &amp; generative AI</h3>
+                        <p>Working with text, language models, and retrieval-based applications.</p>
+                        <div class="skill-tags"><span>NLP</span><span>LLMs</span><span>RAG</span><span>Generative AI</span></div>
+                    </article>
+                    <article class="skill-card">
+                        <span class="skill-card-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+                        <p class="entry-type">03 / TOOLKIT</p>
+                        <h3>Build &amp; ship</h3>
+                        <p>Tools I use to develop, connect, and manage machine learning projects.</p>
+                        <div class="skill-tags"><span>Python</span><span>C++</span><span>Scikit-learn</span><span>PyTorch</span><span>Flask</span><span>REST APIs</span><span>MongoDB</span><span>Docker</span><span>Git &amp; GitHub</span></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="contact-panel" aria-labelledby="contact-title">
+                <div>
+                    <p class="section-kicker">HAVE A PROJECT OR OPPORTUNITY?</p>
+                    <h2 id="contact-title">Let’s build something useful.</h2>
+                    <p>Reach out to discuss AI, machine learning, or a chance to work together.</p>
+                </div>
+                <a class="button button-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=myselfpoornagowda%40gmail.com" target="_blank" rel="noopener noreferrer">myselfpoornagowda@gmail.com <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </section>
+        </main>
+
+        <footer class="profile-footer">
+            <span>© 2026 Poorna Dinesh HD</span>
+            <span>Built with curiosity &amp; code</span>
+            <div class="footer-socials" aria-label="Social profiles">
+                <a href="https://github.com/poorthi12" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/poorna-dinesh-hd-73a491185" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="https://instagram.com/poorna.hd" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            </div>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/profile.js', v=21) }}" defer></script>
+</body>
+</html>
