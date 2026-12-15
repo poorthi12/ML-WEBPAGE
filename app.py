@@ -2,18 +2,18 @@ from flask import Flask, request, jsonify, render_template, send_from_directory
 from flask_cors import CORS
 import pickle
 import csv
-import sqlite3
 from dotenv import load_dotenv
 import os
 import secrets
 from pathlib import Path
-
-from spam_preprocessing import transform_text
-from visitor_store import initialize_visitor_store, record_visit
+from pymongo.errors import PyMongoError
 
 # Resolve data files relative to this file so the app works from any directory.
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / '.env')
+
+from spam_preprocessing import transform_text
+from visitor_store import initialize_visitor_store, record_visit
 
 # ==============================
 # Flask App
@@ -124,7 +124,7 @@ def visitor_count():
         data = request.get_json(silent=True) or {}
         record = data.get('record_visit', True)
         return jsonify(record_visit(record=record is True))
-    except sqlite3.Error:
+    except PyMongoError:
         return jsonify({'error': 'Visitor data is temporarily unavailable'}), 500
 
 # Vercel rewrites every request to /api/index/<original-path>.

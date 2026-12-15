@@ -4,3 +4,4 @@ nltk
 python-dotenv
 scikit-learn==1.7.2
 numpy
+pymongo

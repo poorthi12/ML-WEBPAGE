@@ -1,69 +1,46 @@
 import os
-import sqlite3
-from pathlib import Path
+
+from pymongo import MongoClient
+from pymongo import ReturnDocument
 
 
-BASE_DIR = Path(__file__).resolve().parent
-configured_path = os.environ.get("VISITOR_DB_PATH")
+MONGODB_URI = os.environ.get("MONGODB_URI")
+MONGODB_DB = os.environ.get("MONGODB_DB", "portfolio")
+MONGODB_COLLECTION = "visitor_counter"
+COUNTER_ID = "portfolio"
 
-if configured_path:
-    DB_PATH = Path(configured_path).expanduser()
-    if not DB_PATH.is_absolute():
-        DB_PATH = BASE_DIR / DB_PATH
-elif os.environ.get("VERCEL"):
-    DB_PATH = Path("/tmp/visitor_data.sqlite3")
-else:
-    DB_PATH = BASE_DIR / "visitor_data.sqlite3"
+if not MONGODB_URI:
+    raise RuntimeError("MONGODB_URI is not configured")
+
+mongo_client = MongoClient(
+    MONGODB_URI,
+    serverSelectionTimeoutMS=10000,
+)
+visitor_collection = mongo_client[MONGODB_DB][MONGODB_COLLECTION]
 
 
 def initialize_visitor_store():
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(DB_PATH) as connection:
-        columns = {
-            row[1]
-            for row in connection.execute("PRAGMA table_info(visitors)")
-        }
-        if {"latitude", "longitude", "accuracy"} & columns:
-            connection.execute(
-                """
-                CREATE TABLE visitors_without_location (
-                    id INTEGER PRIMARY KEY,
-                    visited_at TEXT NOT NULL
-                )
-                """
-            )
-            connection.execute(
-                """
-                INSERT INTO visitors_without_location (id, visited_at)
-                SELECT id, visited_at FROM visitors
-                """
-            )
-            connection.execute("DROP TABLE visitors")
-            connection.execute(
-                "ALTER TABLE visitors_without_location RENAME TO visitors"
-            )
-
-        connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS visitors (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                visited_at TEXT NOT NULL
-            )
-            """
-        )
+    visitor_collection.update_one(
+        {"_id": COUNTER_ID},
+        {"$setOnInsert": {"count": 0}},
+        upsert=True,
+    )
 
 
 def record_visit(record=True):
-    with sqlite3.connect(DB_PATH) as connection:
-        connection.row_factory = sqlite3.Row
-        visitor_id = None
-        if record:
-            cursor = connection.execute(
-                "INSERT INTO visitors (visited_at) VALUES (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
-            )
-            visitor_id = cursor.lastrowid
-        count = connection.execute("SELECT COUNT(*) FROM visitors").fetchone()[0]
+    if record:
+        result = visitor_collection.find_one_and_update(
+            {"_id": COUNTER_ID},
+            {"$inc": {"count": 1}},
+            upsert=True,
+            return_document=ReturnDocument.AFTER,
+        )
+        count = result["count"]
+    else:
+        document = visitor_collection.find_one({"_id": COUNTER_ID})
+        count = document["count"] if document else 0
+
     return {
-        "visitor_id": visitor_id,
+        "visitor_id": None,
         "count": count,
     }
