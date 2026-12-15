@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, send_from_directory
 from flask_cors import CORS
 import pickle
 import nltk
@@ -112,6 +112,30 @@ def predict():
 
     except Exception as e:
         return jsonify({'error': str(e)}), 500
+
+# Vercel rewrites every request to /api/index/<original-path>.
+@app.route('/api/index', defaults={'path': ''})
+@app.route('/api/index/', defaults={'path': ''})
+@app.route('/api/index/<path:path>', methods=['GET', 'POST'])
+def vercel_route(path):
+    if not path:
+        return home()
+
+    if path.startswith('static/'):
+        return send_from_directory(BASE_DIR / 'static', path[7:])
+
+    if path == 'dashboard' and request.method == 'GET':
+        return dashboard()
+    if path == 'profile' and request.method == 'GET':
+        return profile()
+    if path == 'SpamOrHam.html' and request.method == 'GET':
+        return spam_detector()
+    if path == 'two.html' and request.method == 'GET':
+        return nothing()
+    if path == 'predict' and request.method == 'POST':
+        return predict()
+
+    return jsonify({'error': 'Not Found'}), 404
 
 # ==============================
 # Run App
