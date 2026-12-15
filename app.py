@@ -10,18 +10,11 @@ from pathlib import Path
 # Resolve data files relative to this file so the app works from any directory.
 BASE_DIR = Path(__file__).resolve().parent
 NLTK_DATA_DIR = BASE_DIR / 'nltk_data'
-NLTK_DATA_DIR.mkdir(exist_ok=True)
 
-# Reuse NLTK data from either project folder before downloading anything.
-for data_dir in (NLTK_DATA_DIR, BASE_DIR.parent / 'nltk_data'):
-    if data_dir.is_dir() and str(data_dir) not in nltk.data.path:
-        nltk.data.path.insert(0, str(data_dir))
+if str(NLTK_DATA_DIR) not in nltk.data.path:
+    nltk.data.path.insert(0, str(NLTK_DATA_DIR))
 
-try:
-    stop_words = set(stopwords.words('english'))
-except LookupError:
-    nltk.download('stopwords', download_dir=str(NLTK_DATA_DIR))
-    stop_words = set(stopwords.words('english'))
+stop_words = set(stopwords.words('english'))
 
 # ==============================
 # Flask App
