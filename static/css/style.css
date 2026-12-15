@@ -1806,6 +1806,7 @@ h1 {
     margin-top: auto;   /* This is the magic: it pushes icons to the bottom */
     padding-top: 20px;
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
     justify-content: flex-start; /* Aligns icons with your text */
     z-index: 10;
@@ -1813,8 +1814,12 @@ h1 {
 
 /* Icon Base Style */
 .social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     color: rgba(255, 255, 255, 0.4); /* Faded by default */
     font-size: 1.2rem;
+    line-height: 1;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-decoration: none;
 }
@@ -1822,6 +1827,11 @@ h1 {
 /* Hover States with specific brand colors */
 .social-icon:hover {
     transform: translateY(-3px) scale(1.1);
+}
+
+.social-icon:focus-visible {
+    outline: 2px solid #0084ff;
+    outline-offset: 4px;
 }
 
 .social-icon:hover .fa-instagram { 
@@ -1841,6 +1851,16 @@ h1 {
 .social-icon:hover .fa-github { 
     color: #ffffff; 
     filter: drop-shadow(0 0 8px #ffffff); 
+}
+
+.social-icon:hover .fa-facebook-f {
+    color: #1877f2;
+    filter: drop-shadow(0 0 8px #1877f2);
+}
+
+.social-icon:hover .fa-envelope {
+    color: #ea4335;
+    filter: drop-shadow(0 0 8px #ea4335);
 }
 /* --- Professional Terminal Footer --- */
 .terminal-footer {
