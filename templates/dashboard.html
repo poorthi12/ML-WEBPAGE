@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>POORNA'S PROJECTS</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=4) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=62) }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -100,12 +100,12 @@
                     <h3 style="margin: 10px 0;">Campus Lost And Found System</h3>
                     <p class="bio-text">Developed a full-stack campus lost-and-found platform featuring automated item matching, REST APIs, and centralized MongoDB management. </p>
                 </div>
-                <a class="project-open-btn" href="https://github.com/poorthi12/SMART-CAMPUS-LOST-AND-FOUND-SYSTEM" target="_blank" rel="noopener noreferrer">
+                <button class="project-open-btn" type="button" onclick="openLostFoundModal()">
                     <span>Visit Project</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="lightning-icon">
                         <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
                     </svg>
-                </a>
+                </button>
             </div>
         </div>
         <div class="mini-projects-section">
@@ -130,7 +130,7 @@
                         <h3>AI-Powered Smart<br>Campus Assistant</h3>
                         <p>Developed an ML-powered campus chatbot integrating NLP, MongoDB, and Flask APIs for real-time academic information retrieval.    </p>
 
-                        <button class="industrial-open-btn" onclick="window.open('two.html','_blank')">
+                        <button class="industrial-open-btn" type="button" onclick="openCampusModal()">
                             <div class="btn-shutter"></div>
                             <span class="btn-text">VIEW_MODEL</span>
                             <div class="btn-icon">
@@ -141,11 +141,11 @@
                         </button>
 
                     </div>
-                    <div class="hover-details">
-                        <div class="detail-item">01 : <span>POORNA DINESH HD</span></div>
-                        <div class="detail-item">02 : <span>DHEEMANTH D B</span></div>
-                        <div class="detail-item">03 : <span>MAZHUM</span></div>
-                        <div class="detail-item">04: <span>DEEPAK SHANKAR PATGAR</span></div>
+                    <div class="hover-details team-number-list">
+                        <div class="detail-item"><span class="team-number">Name :</span><span>POORNA DINESH HD</span></div>
+                        <div class="detail-item"><span class="team-number">Role :</span><span>AI-Model Developer</span></div>
+                        <div class="detail-item"><span class="team-number">Name :</span><span>MOHAMMED MAZHUM</span></div>
+                        <div class="detail-item"><span class="team-number">Role :</span><span>App Developer</span></div>
                     </div>
                 </div>
             </div>
@@ -163,7 +163,7 @@
                         </div>
                         <h3>Email-Spam<br>Classifier</h3>
                         <p>Classifies a message as spam or ham using text preprocessing and a trained machine learning model. Try a message and see the prediction confidence.</p>
-                        <button class="industrial-open-btn" onclick="window.open('two.html','_blank')">
+                        <button class="industrial-open-btn" onclick="window.open('/SpamOrHam.html','_blank')">
                         <div class="btn-shutter"></div>
                         <span class="btn-text">VIEW_MODEL</span>
                         <div class="btn-icon">
@@ -175,26 +175,34 @@
 
 
                     </div>
-                    <div class="hover-details">
-                    <div class="detail-item">Name : <span>POORNA DINESH HD</span></div>
-                    <div class="detail-item">Role :<span>Lead Architect</span></div>
-                    <div class="detail-item">Dept : <span>Neural Ops</span></div>
-                    <div class="detail-item">Clearance : <span>Level 5</span></div>
+                    <div class="hover-details spam-detail-list">
+                    <div class="detail-item"><span class="detail-label">Name :</span><span>POORNA DINESH HD</span></div>
+                    <div class="detail-item"><span class="detail-label">Role :</span><span>Model Developer</span></div>
+                    <div class="detail-item"><span class="detail-label">Dept :</span><span>AI&amp;ML</span></div>
+                    <div class="detail-item"><span class="detail-label">Type :</span><span>Solo Developer</span></div>
                 </div>
                 </div>
             </div>
         </div>
         <section class="aiml-showcase-section university-major-section" aria-labelledby="university-major-title">
-            <div class="aiml-showcase-heading">
+            <div class="aiml-showcase-heading university-major-heading">
                 <p class="aiml-showcase-kicker">SRINIVAS UNIVERSITY // ACADEMIC WORK</p>
                 <h2 id="university-major-title">MAJOR PROJECT</h2>
                 <p>B.Tech in Artificial Intelligence &amp; Machine Learning.</p>
             </div>
 
             <article class="university-major-card" id="info-aiml-major" aria-labelledby="university-major-card-title">
+                <button class="major-project-info-btn" type="button" aria-label="Show major project team details" onclick="openMajorProjectInfoModal()">
+                    <span class="major-project-info-glyph" aria-hidden="true">i</span>
+                    <span class="major-project-info-notice" role="status">
+                        <i class="fas fa-bell" aria-hidden="true"></i>
+                        <span>KNOW ABOUT PROJECT DEV</span>
+                    </span>
+                </button>
+
                 <div class="major-project-card-header">
-                    <span class="major-project-university"><span aria-hidden="true"></span> SRINIVAS UNIVERSITY</span>
-                    <span class="major-project-index">ACADEMIC PROJECT <b>01</b></span>
+                    <span class="major-project-university"><span aria-hidden="true"></span><span class="ongoing-text">ONGOING</span></span>
+                    <span class="major-project-index">ACADEMIC YEAR <b>2026-2027</b></span>
                 </div>
 
                 <div class="major-project-hero">
@@ -204,8 +212,8 @@
                     </div>
                     <div class="major-project-intro">
                         <p class="major-project-program">B.TECH <span>//</span> ARTIFICIAL INTELLIGENCE &amp; MACHINE LEARNING</p>
-                        <h3 id="university-major-card-title">AIML Major Project</h3>
-                        <p>Major project for the Artificial Intelligence &amp; Machine Learning program at Srinivas University.</p>
+                        <h3 id="university-major-card-title">Inline Safety Interlocks Egocentric Sequential Repair</h3>
+                        <p>An AI-powered system using computer vision, RAG models, and LLMs to understand real-world problems and provide contextual, step-by-step guidance through an integrated AR display.</p>
                     </div>
                 </div>
 
@@ -226,10 +234,10 @@
 
                 <div class="major-project-card-footer">
                     <div class="major-project-footer-reveal">
-                        <a class="major-project-view-btn" href="/two.html" target="_blank" rel="noopener noreferrer">
+                        <button class="major-project-view-btn" type="button" onclick="openMajorProjectModal()">
                             <span>VIEW PROJECT</span>
                             <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
+                        </button>
                     </div>
                 </div>
             </article>
@@ -239,6 +247,7 @@
             <div class="aiml-showcase-heading">
                 <p class="aiml-showcase-kicker">FEATURED BUILD // AI &amp; MACHINE LEARNING</p>
                 <h2 id="aiml-showcase-title">PROJECT SPOTLIGHT</h2>
+                <div class="spotlight-line"></div>
                 <p>A closer look at one of my applied machine learning projects.</p>
             </div>
 
@@ -380,6 +389,10 @@
 
             <div class="glass-card dev-large-card">
                 <div class="card-inner-content">
+                    <div class="dev-card-topline">
+                        <span><i class="fas fa-code" aria-hidden="true"></i> AI / ML ENGINEER</span>
+                        <span class="dev-topline-status"><i aria-hidden="true"></i> AVAILABLE FOR PROJECTS</span>
+                    </div>
                     <div class="dev-body">
 
                         <div class="dev-identity-row">
@@ -401,6 +414,12 @@
                             <p class="bio-content">
                                 I’m currently working with machine learning, deep learning, artificial neural networks (ANNs), and large language models (LLMs) using retrieval-augmented generation (RAG). My work includes data preprocessing, exploratory data analysis (EDA), model evaluation, and building scalable models from real-world data.
                             </p>
+                            <div class="dev-focus-tags" aria-label="Areas of expertise">
+                                <span>Machine Learning</span>
+                                <span>Deep Learning</span>
+                                <span>LLMs &amp; RAG</span>
+                                <span>Data Analysis</span>
+                            </div>
                         </div>
 
                         <div class="dev-system-grid">
@@ -450,6 +469,87 @@
     </div>
     
 
+    <div class="project-modal" id="campusProjectModal" role="dialog" aria-modal="true" aria-labelledby="campusModalTitle" aria-hidden="true">
+        <div class="project-modal-backdrop" onclick="closeCampusModal()"></div>
+        <div class="project-modal-card">
+            <button class="project-modal-close" type="button" aria-label="Close popup" onclick="closeCampusModal()">&times;</button>
+            <div class="project-modal-icon" aria-hidden="true">
+                <i class="fab fa-android"></i>
+            </div>
+
+            <p class="project-modal-kicker">ANDROID PROJECT // DEPLOYMENT STATUS</p>
+            <h2 id="campusModalTitle">AI-Powered Smart Campus Assistant</h2>
+            <p>This project was built for Android and is currently not deployed on the web.</p>
+            <p>You can explore the source code and project details on GitHub.</p>
+            <a class="project-modal-link" href="https://github.com/poorthi12/Campus_Bot" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span>VIEW ON GITHUB</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="project-modal" id="lostFoundProjectModal" role="dialog" aria-modal="true" aria-labelledby="lostFoundModalTitle" aria-hidden="true">
+        <div class="project-modal-backdrop" onclick="closeLostFoundModal()"></div>
+        <div class="project-modal-card">
+            <button class="project-modal-close" type="button" aria-label="Close popup" onclick="closeLostFoundModal()">&times;</button>
+            <div class="project-modal-icon" aria-hidden="true">
+                <i class="fas fa-magnifying-glass"></i>
+            </div>
+
+            <p class="project-modal-kicker">WEB PROJECT // DEPLOYMENT STATUS</p>
+            <h2 id="lostFoundModalTitle">Campus Lost And Found System</h2>
+            <p>This project is not deployed on the web yet.</p>
+            <p>You can view the complete source code and project details on GitHub.</p>
+            <a class="project-modal-link" href="https://github.com/poorthi12/SMART-CAMPUS-LOST-AND-FOUND-SYSTEM" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                <span>VIEW SOURCE CODE</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="project-modal" id="majorProjectModal" role="dialog" aria-modal="true" aria-labelledby="majorProjectModalTitle" aria-hidden="true">
+        <div class="project-modal-backdrop" onclick="closeMajorProjectModal()"></div>
+        <div class="project-modal-card">
+            <button class="project-modal-close" type="button" aria-label="Close popup" onclick="closeMajorProjectModal()">&times;</button>
+            <div class="project-modal-icon" aria-hidden="true">
+                <i class="fas fa-code"></i>
+            </div>
+
+            <p class="project-modal-kicker">MAJOR PROJECT // DEVELOPMENT STATUS</p>
+            <h2 id="majorProjectModalTitle">Project Under Development</h2>
+            <p>This project is currently under development.</p>
+            <p>Please check back later for the complete project experience.</p>
+        </div>
+    </div>
+
+    <div class="project-modal team-modal" id="majorProjectInfoModal" role="dialog" aria-modal="true" aria-labelledby="majorProjectInfoTitle" aria-hidden="true">
+        <div class="project-modal-backdrop" onclick="closeMajorProjectInfoModal()"></div>
+        <div class="project-modal-card team-modal-card">
+            <button class="project-modal-close" type="button" aria-label="Close team details" onclick="closeMajorProjectInfoModal()">&times;</button>
+            <div class="team-modal-header">
+                <div class="team-modal-icon" aria-hidden="true">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <p class="project-modal-kicker">MAJOR PROJECT // TEAM DETAILS</p>
+                    <h2 id="majorProjectInfoTitle">The People Behind the Project</h2>
+                </div>
+            </div>
+            <div class="project-team-list">
+                <div class="team-members-row">
+                    <span>TEAM MEMBERS</span>
+                    <div class="team-member-names">
+                        <strong>Poorna Dinesh H D</strong>
+                        <strong>Chandan M U</strong>
+                        <strong>Dheemanth D B</strong>
+                    </div>
+                </div>
+                <div><span>PROJECT COORDINATOR</span><strong>Prof Nivin K S</strong></div>
+                <div><span>PROJECT GUIDE</span><strong>Prof Sonali</strong></div>
+            </div>
+        </div>
+    </div>
+
     <button id="backToTop" class="back-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="display: none;">
         <span style="font-size: 1.2rem; line-height: 1;">&uarr;</span>
     </button>
@@ -461,7 +561,7 @@
             }
         }
     </script>
-    <script type="module" src="/static/js/main.js"></script>
+    <script type="module" src="/static/js/main.js?v=3"></script>
     <div class="chatbot-container">
     <button class="chatbot-trigger" aria-label="Open Chat" onclick="window.open('two.html','_blank')">
         <span class="pulse-ring"></span>
@@ -469,8 +569,8 @@
         
         <div class="ai-core-icon">
             <div class="core-center"></div>
-            <div class="orbit-ring"></div>
-            <div class="orbit-ring"></div>
+            <div class="orbit-ring orbit-ring-outer"></div>
+            <div class="orbit-ring orbit-ring-inner"></div>
             <div class="glitch-layers">
                 <span></span>
                 <span></span>
@@ -524,6 +624,12 @@
                     <span class="tooltip">OPEN_MAIL_CLIENT</span>
                     <span class="link-glow"></span>
                 </a>
+            </div>
+        </div>
+        <div class="dashboard-footer-visitors">
+            <i class="fas fa-eye" aria-hidden="true"></i>
+            <span>TOTAL VISITORS</span>
+            <strong id="dashboardVisitorCount">Loading...</strong>
         </div>
         <button id="infoBtn">&#x1D456;</button>
         <div id="infoBox">
@@ -553,6 +659,95 @@ window.onscroll = function() {
         link.style.display = "none";
     }
 };
+
+function openCampusModal() {
+    const modal = document.getElementById("campusProjectModal");
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    modal.querySelector(".project-modal-close").focus();
+}
+
+function closeCampusModal() {
+    const modal = document.getElementById("campusProjectModal");
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+}
+
+function openLostFoundModal() {
+    const modal = document.getElementById("lostFoundProjectModal");
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    modal.querySelector(".project-modal-close").focus();
+}
+
+function closeLostFoundModal() {
+    const modal = document.getElementById("lostFoundProjectModal");
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+}
+
+function openMajorProjectModal() {
+    const modal = document.getElementById("majorProjectModal");
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    modal.querySelector(".project-modal-close").focus();
+}
+
+function closeMajorProjectModal() {
+    const modal = document.getElementById("majorProjectModal");
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+}
+
+function openMajorProjectInfoModal() {
+    const modal = document.getElementById("majorProjectInfoModal");
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    modal.querySelector(".project-modal-close").focus();
+}
+
+function closeMajorProjectInfoModal() {
+    const modal = document.getElementById("majorProjectInfoModal");
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+}
+
+const majorProjectCard = document.getElementById("info-aiml-major");
+const majorProjectInfoBtn = majorProjectCard.querySelector(".major-project-info-btn");
+let majorProjectNoticeTimer;
+
+function showMajorProjectNotice() {
+    clearTimeout(majorProjectNoticeTimer);
+    majorProjectInfoBtn.classList.add("is-notice-visible");
+    majorProjectNoticeTimer = setTimeout(() => {
+        majorProjectInfoBtn.classList.remove("is-notice-visible");
+    }, 5000);
+}
+
+function hideMajorProjectNotice() {
+    clearTimeout(majorProjectNoticeTimer);
+    majorProjectInfoBtn.classList.remove("is-notice-visible");
+}
+
+majorProjectCard.addEventListener("mouseenter", showMajorProjectNotice);
+majorProjectCard.addEventListener("mouseleave", hideMajorProjectNotice);
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeCampusModal();
+        closeLostFoundModal();
+        closeMajorProjectModal();
+        closeMajorProjectInfoModal();
+    }
+});
 </script>
 </body>
 </html>

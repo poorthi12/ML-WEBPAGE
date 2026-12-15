@@ -1,23 +1,19 @@
 from flask import Flask, request, jsonify, render_template, send_from_directory
 from flask_cors import CORS
 import pickle
-import nltk
-from nltk.corpus import stopwords
-from nltk.stem.porter import PorterStemmer
+import csv
+import sqlite3
 from dotenv import load_dotenv
 import os
 import secrets
 from pathlib import Path
 
+from spam_preprocessing import transform_text
+from visitor_store import initialize_visitor_store, record_visit
+
 # Resolve data files relative to this file so the app works from any directory.
 BASE_DIR = Path(__file__).resolve().parent
-NLTK_DATA_DIR = BASE_DIR / 'nltk_data'
 load_dotenv(BASE_DIR / '.env')
-
-if str(NLTK_DATA_DIR) not in nltk.data.path:
-    nltk.data.path.insert(0, str(NLTK_DATA_DIR))
-
-stop_words = set(stopwords.words('english'))
 
 # ==============================
 # Flask App
@@ -25,8 +21,7 @@ stop_words = set(stopwords.words('english'))
 app = Flask(__name__)
 CORS(app)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
-
-ps = PorterStemmer()
+initialize_visitor_store()
 
 # ==============================
 # Load Model & Vectorizer
@@ -37,18 +32,24 @@ with open(BASE_DIR / 'model' / 'vectorizer.pkl', 'rb') as f:
 with open(BASE_DIR / 'model' / 'spam_detection_model.pkl', 'rb') as f:
     model = pickle.load(f)
 
-# ==============================
-# Text Preprocessing
-# ==============================
-def transform_text(text):
-    text = text.lower()
-    tokens = text.split()
+def load_spam_samples():
+    spam_messages = []
+    ham_messages = []
 
-    tokens = [i for i in tokens if i.isalnum()]
-    tokens = [i for i in tokens if i not in stop_words]
-    tokens = [ps.stem(i) for i in tokens]
+    with (BASE_DIR / 'spam.csv').open(encoding='latin-1', newline='') as csv_file:
+        for row in csv.DictReader(csv_file):
+            message = (row.get('v2') or '').strip()
+            if not message:
+                continue
 
-    return " ".join(tokens)
+            if row.get('v1') == 'spam':
+                spam_messages.append(message)
+            elif row.get('v1') == 'ham':
+                ham_messages.append(message)
+
+    return spam_messages, ham_messages
+
+SPAM_SAMPLES, HAM_SAMPLES = load_spam_samples()
 
 # ==============================
 # Routes
@@ -67,7 +68,11 @@ def profile():
 
 @app.route('/SpamOrHam.html')
 def spam_detector():
-    return render_template("SpamOrHam.html")
+    return render_template(
+        "SpamOrHam.html",
+        spam_samples=SPAM_SAMPLES,
+        ham_samples=HAM_SAMPLES,
+    )
 
 @app.route('/two.html')
 def nothing():
@@ -113,6 +118,15 @@ def predict():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+@app.route('/visitor-count', methods=['POST'])
+def visitor_count():
+    try:
+        data = request.get_json(silent=True) or {}
+        record = data.get('record_visit', True)
+        return jsonify(record_visit(record=record is True))
+    except sqlite3.Error:
+        return jsonify({'error': 'Visitor data is temporarily unavailable'}), 500
+
 # Vercel rewrites every request to /api/index/<original-path>.
 @app.route('/api/index', defaults={'path': ''})
 @app.route('/api/index/', defaults={'path': ''})
@@ -134,6 +148,8 @@ def vercel_route(path):
         return nothing()
     if path == 'predict' and request.method == 'POST':
         return predict()
+    if path == 'visitor-count' and request.method == 'POST':
+        return visitor_count()
 
     return jsonify({'error': 'Not Found'}), 404
 

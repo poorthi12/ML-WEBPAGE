@@ -14,6 +14,38 @@ profileBackButton?.addEventListener("click", (event) => {
         // Keep the home-page link as a fallback for an invalid referrer.
     }
 });
+
+const visitorCountElement = document.getElementById("visitorCount");
+const visitSessionKey = "portfolioVisitorRecorded";
+const shouldRecordVisit = sessionStorage.getItem(visitSessionKey) !== "true";
+
+const initializeVisitorTracking = async () => {
+    if (!visitorCountElement) {
+        return;
+    }
+
+    try {
+        const response = await fetch("/visitor-count", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ record_visit: shouldRecordVisit })
+        });
+        if (!response.ok) {
+            throw new Error("Visitor count request failed");
+        }
+
+        const data = await response.json();
+        if (shouldRecordVisit) {
+            sessionStorage.setItem(visitSessionKey, "true");
+        }
+        visitorCountElement.textContent = Number(data.count).toLocaleString();
+    } catch (error) {
+        console.error(error);
+        visitorCountElement.textContent = "Unavailable";
+    }
+};
+
+initializeVisitorTracking();
 const biography = document.querySelector(".about-copy");
 const biographyParagraphs = biography?.querySelectorAll("p");
 

@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css', v=39) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css', v=43) }}">
 </head>
 <body class="profile-page bio-writing-pending">
     <div class="profile-shell">
@@ -44,6 +44,11 @@
                     <div class="hero-actions">
                         <a class="button button-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=myselfpoornagowda%40gmail.com" target="_blank" rel="noopener noreferrer">Get in touch <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                         <a class="button button-secondary" href="{{ url_for('dashboard') }}">Explore my projects <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="profile-at-glance" aria-label="Profile highlights">
+                        <div><strong>2 YEARS +</strong><span>building AI-projects</span></div>
+                        <div><strong>AI / ML</strong><span>Core specialization</span></div>
+                        <div><strong>Looking for</strong><span>Jobs &amp; opportunities</span></div>
                     </div>
                 </div>
                 <div class="hero-portrait-wrap">
@@ -111,23 +116,23 @@
                     <article class="skill-card skill-card-featured">
                         <span class="skill-card-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
                         <p class="entry-type">01 / CORE AREAS</p>
-                        <h3>Machine learning, from data to model.</h3>
-                        <p>Model development, data preprocessing, feature engineering, and model evaluation.</p>
-                        <div class="skill-tags"><span>Machine Learning</span><span>Deep Learning</span><span>Neural Networks</span><span>Data Analysis</span><span>Model Evaluation</span></div>
+                        <h3>Machine learning, from data to deployment.</h3>
+                        <p>Building classification and regression models with scikit-learn, while exploring deep learning and artificial neural networks from data preprocessing and feature engineering through model evaluation.</p>
+                        <div class="skill-tags"><span>Python</span><span>Scikit-learn</span><span>Classification</span><span>Regression</span><span>Deep Learning</span><span>Artificial Neural Networks</span><span>Data Preprocessing</span><span>Feature Engineering</span><span>Model Evaluation</span></div>
                     </article>
                     <article class="skill-card">
                         <span class="skill-card-icon"><i class="fas fa-comments" aria-hidden="true"></i></span>
                         <p class="entry-type">02 / INTELLIGENT SYSTEMS</p>
-                        <h3>Language &amp; generative AI</h3>
-                        <p>Working with text, language models, and retrieval-based applications.</p>
-                        <div class="skill-tags"><span>NLP</span><span>LLMs</span><span>RAG</span><span>Generative AI</span></div>
+                        <h3>Language, NLP &amp; generative AI</h3>
+                        <p>Working with text classification, TF-IDF, NLTK, language models, RAG, model inference, and generative AI deployment concepts.</p>
+                        <div class="skill-tags"><span>NLP</span><span>NLTK</span><span>TF-IDF</span><span>CountVectorizer</span><span>Text Classification</span><span>LLMs</span><span>RAG</span><span>Generative AI</span><span>Google Cloud AI</span></div>
                     </article>
                     <article class="skill-card">
                         <span class="skill-card-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
                         <p class="entry-type">03 / TOOLKIT</p>
                         <h3>Build &amp; ship</h3>
                         <p>Tools I use to develop, connect, and manage machine learning projects.</p>
-                        <div class="skill-tags"><span>Python</span><span>C++</span><span>Scikit-learn</span><span>PyTorch</span><span>Flask</span><span>REST APIs</span><span>MongoDB</span><span>Docker</span><span>Git &amp; GitHub</span></div>
+                        <div class="skill-tags"><span>Python</span><span>C++</span><span>NumPy</span><span>Pandas</span><span>Seaborn</span><span>Matplotlib</span><span>Scikit-learn</span><span>PyTorch</span><span>Flask</span><span>REST APIs</span><span>MongoDB</span><span>Docker</span><span>Git &amp; GitHub</span></div>
                     </article>
                 </div>
             </section>
@@ -145,6 +150,11 @@
         <footer class="profile-footer">
             <span>© 2026 Poorna Dinesh HD</span>
             <span>Built with curiosity &amp; code</span>
+            <span class="footer-visitors">
+                <i class="fas fa-eye" aria-hidden="true"></i>
+                <span>TOTAL VISITORS</span>
+                <strong id="visitorCount">Loading...</strong>
+            </span>
             <div class="footer-socials" aria-label="Social profiles">
                 <a href="https://github.com/poorthi12" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
                 <a href="https://www.linkedin.com/in/poorna-dinesh-hd-73a491185" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
@@ -152,6 +162,6 @@
             </div>
         </footer>
     </div>
-    <script src="{{ url_for('static', filename='js/profile.js', v=21) }}" defer></script>
+    <script src="{{ url_for('static', filename='js/profile.js', v=25) }}" defer></script>
 </body>
 </html>

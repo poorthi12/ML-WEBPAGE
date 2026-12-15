@@ -26,6 +26,37 @@ if (initBtn) {
     });
 }
 
+const dashboardVisitorCount = document.getElementById("dashboardVisitorCount");
+
+const visitSessionKey = "portfolioVisitorRecorded";
+const shouldRecordVisit = sessionStorage.getItem(visitSessionKey) !== "true";
+
+fetch("/visitor-count", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ record_visit: shouldRecordVisit })
+})
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error("Visitor count request failed");
+        }
+        return response.json();
+    })
+    .then((data) => {
+        if (shouldRecordVisit) {
+            sessionStorage.setItem(visitSessionKey, "true");
+        }
+        if (dashboardVisitorCount) {
+            dashboardVisitorCount.textContent = Number(data.count).toLocaleString();
+        }
+    })
+    .catch((error) => {
+        console.error(error);
+        if (dashboardVisitorCount) {
+            dashboardVisitorCount.textContent = "Unavailable";
+        }
+    });
+
 /**
  * Galaxy parameters
  */

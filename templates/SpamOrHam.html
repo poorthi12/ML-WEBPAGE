@@ -3,56 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SPAM vs HAM // NEURO-VOID</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/spam_ham.css') }}">
+    <meta name="description" content="Analyze an SMS message with a machine learning spam and ham classifier.">
+    <title>SpamSense | SMS Spam Classifier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/spam_ham.css', v=4) }}">
 </head>
-
 <body>
-    <div class="bg-wrapper"></div>
-    <div class="text-marks"></div> 
-    <div class="watermark-layer medium-marks"></div>
-    <div class="main-container">
-        <div class="blob-wrapper" id="mainBlob">
-            <h1 class="glitch-text">SMS_SPAM_DETECTION</h1>
-            <textarea id="userInput" placeholder="DROP TEXT HERE..."></textarea>
-            <button id="analyzeBtn">RUN_ANALYSIS</button>
-        </div>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
 
-        <div id="statusOverlay" class="status-text">SYSTEM READY</div>
+    <header class="site-header">
+        <a class="brand" href="/dashboard" aria-label="Back to project dashboard">
+            <span class="brand-mark" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </span>
+            <span>Spam<span class="brand-accent">Sense</span></span>
+        </a>
+        <a class="back-link" href="/dashboard">
+            <span aria-hidden="true">&larr;</span>
+            <span>Dashboard</span>
+        </a>
+    </header>
 
-        <div class="vertical-spacer"></div>
-        <h2 class="section-heading">MODELS_RULE</h2>
-        <div class="image-section">
-            <div class="glass-card-img">
-                <img src="{{ url_for('static', filename='images/image1.jpg') }}" alt="Data Stream 1">
-                <div class="img-label">// HAM WORDS</div>
-            </div>
-            <div class="glass-card-img1">
-                <img src="{{ url_for('static', filename='images/image2.jpg') }}" alt="Data Stream 2">
-                <div class="img-label">// SPAM WORDS</div>
-            </div>
-        </div>
-    </div>
-
-    <footer class="neuro-footer">
-        <div class="footer-content">
-            <div class="footer-grid">
-                <div class="footer-info">
-                    <h3 class="footer-title">// INFO</h3>
-                    <p>This model is created with a limited dataset, so it may not recognize all spam words, but it performs accurately on the trained data. The images above show which words the model considers spam and ham( In perticular patterns,ex:Some Words repeated many times ). This is SMS text-based spam detection system. To check the MODEL performance open the data from the link copy the Spam/Ham Text And paste inside the textbox.</p>
-                </div>
-                <div class="footer-data">
-                    <h3 class="footer-title">// CORE_DATASET</h3>
-                    <p>This model was trained using the open-source SMS Spam Collection dataset.</p>
-                    <a href="https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset" target="_blank" class="data-link">ACCESS_SOURCE_DATA</a>
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow"><span></span> AI-powered text analysis</div>
+                <h1>Know what landed<br>in your <em>inbox.</em></h1>
+                <p>Paste any SMS message and our trained machine learning model will identify whether it is legitimate or suspicious in seconds.</p>
+                <div class="hero-pills" aria-label="Model features">
+                    <span>TF-IDF</span>
+                    <span>Naive Bayes</span>
+                    <span>SMS dataset</span>
                 </div>
             </div>
-            <div class="footer-bottom">
-                &copy; NO COPY RIGHTS
+
+            <div class="analyzer-card">
+                <div class="analyzer-heading">
+                    <div>
+                        <span class="step-label">LIVE CLASSIFIER</span>
+                        <h2>Analyze a message</h2>
+                    </div>
+                    <span class="live-badge"><span></span> Model ready</span>
+                </div>
+
+                <label for="userInput">Message text</label>
+                <div class="textarea-wrap">
+                    <textarea id="userInput" maxlength="1000" placeholder="Paste your SMS message here..."></textarea>
+                    <span id="charCount">0 / 1000</span>
+                </div>
+
+                <button id="analyzeBtn" type="button">
+                    <span id="buttonText">Analyze message</span>
+                    <span class="button-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+
+                <div id="resultPanel" class="result-panel" aria-live="polite">
+                    <div class="result-icon" id="resultIcon" aria-hidden="true">?</div>
+                    <div class="result-copy">
+                        <span id="resultLabel">READY FOR ANALYSIS</span>
+                        <strong id="resultText">Paste a message above to begin.</strong>
+                    </div>
+                    <div class="confidence" id="confidenceWrap">
+                        <span>Confidence</span>
+                        <strong id="confidenceText">--</strong>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <section class="sample-section" aria-labelledby="sample-title">
+            <div class="section-heading">
+                <span>TEST THE MODEL</span>
+                <h2 id="sample-title">Try a sample message</h2>
+                <p>Choose a message below, copy it, and paste it into the analyzer above.</p>
+            </div>
+
+            <div class="sample-grid">
+                <article class="sample-panel spam-samples">
+                    <div class="sample-panel-header">
+                        <div>
+                            <span class="sample-label">SPAM EXAMPLES</span>
+                            <h3>Suspicious messages</h3>
+                        </div>
+                        <span class="sample-count">{{ spam_samples|length }} samples</span>
+                    </div>
+                    <div class="sample-list">
+                        {% for message in spam_samples %}
+                        <button type="button" class="sample-message" data-message="{{ message }}"><span>{{ message }}</span><i aria-hidden="true">COPY</i></button>
+                        {% endfor %}
+                    </div>
+                </article>
+
+                <article class="sample-panel ham-samples">
+                    <div class="sample-panel-header">
+                        <div>
+                            <span class="sample-label">HAM EXAMPLES</span>
+                            <h3>Normal messages</h3>
+                        </div>
+                        <span class="sample-count">{{ ham_samples|length }} samples</span>
+                    </div>
+                    <div class="sample-list">
+                        {% for message in ham_samples %}
+                        <button type="button" class="sample-message" data-message="{{ message }}"><span>{{ message }}</span><i aria-hidden="true">COPY</i></button>
+                        {% endfor %}
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="insights" aria-labelledby="insights-title">
+            <div class="section-heading">
+                <span>MODEL INSIGHTS</span>
+                <h2 id="insights-title">What the model looks for</h2>
+                <p>These word patterns help the classifier distinguish normal messages from spam.</p>
+            </div>
+
+            <div class="insight-grid">
+                <article class="insight-card ham-card">
+                    <div class="card-topline">
+                        <span class="signal-dot"></span>
+                        <span>LEGITIMATE SIGNALS</span>
+                    </div>
+                    <h3>Ham words</h3>
+                    <p>Common words that often appear in everyday personal messages.</p>
+                    <img src="{{ url_for('static', filename='images/image1.jpg') }}" alt="Word patterns associated with ham messages">
+                </article>
+
+                <article class="insight-card spam-card">
+                    <div class="card-topline">
+                        <span class="signal-dot"></span>
+                        <span>SPAM SIGNALS</span>
+                    </div>
+                    <h3>Spam words</h3>
+                    <p>Promotional, urgent, or suspicious terms frequently found in spam.</p>
+                    <img src="{{ url_for('static', filename='images/image2.jpg') }}" alt="Word patterns associated with spam messages">
+                </article>
+            </div>
+        </section>
+
+        <section class="about-strip">
+            <div>
+                <span class="step-label">ABOUT THIS MODEL</span>
+                <h2>Built for SMS text classification.</h2>
+            </div>
+            <p>This classifier is trained on the open-source SMS Spam Collection dataset. It performs well on familiar patterns, but a limited dataset means some unusual messages may be classified incorrectly.</p>
+            <a href="https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset" target="_blank" rel="noopener noreferrer">
+                View dataset <span aria-hidden="true">&nearr;</span>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <a class="brand footer-brand" href="/dashboard">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Spam<span class="brand-accent">Sense</span></span>
+        </a>
+        <p>Machine learning project by Poorna Dinesh HD</p>
     </footer>
 
-    <script type="module" src="{{ url_for('static', filename='js/spam_ham.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/spam_ham.js', v=4) }}"></script>
 </body>
 </html>

@@ -29,6 +29,9 @@ coverage.xml
 # Logs
 *.log
 
+# Visitor analytics data
+visitor_data.sqlite3
+
 # Editors and operating systems
 .vscode/
 .idea/
