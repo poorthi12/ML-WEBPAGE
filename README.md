@@ -59,7 +59,27 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-### 3. Run the application
+### 3. Configure the secret key
+
+Copy `.env.example` to `.env`, then replace the example value with a long random
+secret. Do not commit `.env`.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Generate a secret key with:
+
+```powershell
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Set the generated value as `SECRET_KEY` in `.env`.
+
+The application generates a secure temporary key if `SECRET_KEY` is not set,
+but setting it explicitly keeps the key stable across serverless cold starts.
+
+### 4. Run the application
 
 ```powershell
 python app.py
@@ -107,6 +127,11 @@ Open `http://localhost:10000` in a browser.
 The `vercel.json` rewrites requests to `api/index.py`, which imports the Flask
 application from `app.py`. Runtime dependencies are installed from
 `requirements.txt`.
+
+In the Vercel project settings, add `SECRET_KEY` as an environment variable for
+Production, Preview, and Development. Use the same long random value generated
+for local development. Never store the real secret in `vercel.json` or commit it
+to Git.
 
 ## Model Note
 

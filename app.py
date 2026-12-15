@@ -4,12 +4,15 @@ import pickle
 import nltk
 from nltk.corpus import stopwords
 from nltk.stem.porter import PorterStemmer
+from dotenv import load_dotenv
 import os
+import secrets
 from pathlib import Path
 
 # Resolve data files relative to this file so the app works from any directory.
 BASE_DIR = Path(__file__).resolve().parent
 NLTK_DATA_DIR = BASE_DIR / 'nltk_data'
+load_dotenv(BASE_DIR / '.env')
 
 if str(NLTK_DATA_DIR) not in nltk.data.path:
     nltk.data.path.insert(0, str(NLTK_DATA_DIR))
@@ -21,6 +24,7 @@ stop_words = set(stopwords.words('english'))
 # ==============================
 app = Flask(__name__)
 CORS(app)
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
 
 ps = PorterStemmer()
 
