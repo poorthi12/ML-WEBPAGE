@@ -123,7 +123,10 @@ def visitor_count():
     try:
         data = request.get_json(silent=True) or {}
         record = data.get('record_visit', True)
-        return jsonify(record_visit(record=record is True))
+        visitor_id = data.get('visitor_id')
+        if record is True and not isinstance(visitor_id, str):
+            return jsonify({'error': 'visitor_id is required'}), 400
+        return jsonify(record_visit(record=record is True, visitor_id=visitor_id))
     except PyMongoError:
         return jsonify({'error': 'Visitor data is temporarily unavailable'}), 500
 

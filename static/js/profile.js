@@ -16,8 +16,13 @@ profileBackButton?.addEventListener("click", (event) => {
 });
 
 const visitorCountElement = document.getElementById("visitorCount");
-const visitSessionKey = "portfolioVisitorRecorded";
-const shouldRecordVisit = sessionStorage.getItem(visitSessionKey) !== "true";
+const visitIdKey = "portfolioVisitorId";
+let visitorId = localStorage.getItem(visitIdKey);
+
+if (!visitorId) {
+    visitorId = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    localStorage.setItem(visitIdKey, visitorId);
+}
 
 const initializeVisitorTracking = async () => {
     if (!visitorCountElement) {
@@ -28,16 +33,13 @@ const initializeVisitorTracking = async () => {
         const response = await fetch("/visitor-count", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ record_visit: shouldRecordVisit })
+            body: JSON.stringify({ record_visit: true, visitor_id: visitorId })
         });
         if (!response.ok) {
             throw new Error("Visitor count request failed");
         }
 
         const data = await response.json();
-        if (shouldRecordVisit) {
-            sessionStorage.setItem(visitSessionKey, "true");
-        }
         visitorCountElement.textContent = Number(data.count).toLocaleString();
     } catch (error) {
         console.error(error);

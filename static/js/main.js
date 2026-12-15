@@ -28,13 +28,18 @@ if (initBtn) {
 
 const dashboardVisitorCount = document.getElementById("dashboardVisitorCount");
 
-const visitSessionKey = "portfolioVisitorRecorded";
-const shouldRecordVisit = sessionStorage.getItem(visitSessionKey) !== "true";
+const visitIdKey = "portfolioVisitorId";
+let visitorId = localStorage.getItem(visitIdKey);
+
+if (!visitorId) {
+    visitorId = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    localStorage.setItem(visitIdKey, visitorId);
+}
 
 fetch("/visitor-count", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ record_visit: shouldRecordVisit })
+    body: JSON.stringify({ record_visit: true, visitor_id: visitorId })
 })
     .then((response) => {
         if (!response.ok) {
@@ -43,9 +48,6 @@ fetch("/visitor-count", {
         return response.json();
     })
     .then((data) => {
-        if (shouldRecordVisit) {
-            sessionStorage.setItem(visitSessionKey, "true");
-        }
         if (dashboardVisitorCount) {
             dashboardVisitorCount.textContent = Number(data.count).toLocaleString();
         }
